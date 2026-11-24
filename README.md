@@ -3,7 +3,7 @@
 Run from the repository root:
 
 ```sh
-python3 observatory-html/serve.py --port 4174
+python3 -B serve.py --port 4174
 ```
 
 Open [the preview](http://127.0.0.1:4174/en). This uses the review site’s exported HTML, styles and browser scripts. The English home page, Registry, Taxonomy, Insights, About Us, editorial categories, article details, and initiative index are saved locally. Additional public initiative and localized pages are fetched from the review site when opened.
