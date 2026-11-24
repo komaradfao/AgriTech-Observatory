@@ -9,6 +9,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from application_header import LAYOUT_BUNDLE, replace_header, use_application_header
+
 ROOT = Path(__file__).resolve().parent
 REVIEW = "https://agritechobservatory.review.fao.org"
 REGISTRY_API = "https://agrid-api-249816866746.europe-west1.run.app"
@@ -87,23 +89,31 @@ class PreviewHandler(BaseHTTPRequestHandler):
             if relative == API_BUNDLE:
                 # The review API does not grant CORS access to localhost.
                 data = data.replace(ORIGINAL_API, b"/")
+            if relative == LAYOUT_BUNDLE:
+                data = use_application_header(data)
+            if file.suffix == ".html" and REVIEW_PAGE.fullmatch(path):
+                data = replace_header(data, path.removesuffix(".html"), url.query)
             self.respond(200, mimetypes.guess_type(file)[0] or "application/octet-stream", data)
             return
 
         if REVIEW_PAGE.fullmatch(path) or path.startswith("/_next/static/"):
-            self.relay(REVIEW + quote(path, safe="/"))
+            self.relay(REVIEW + quote(path, safe="/"), page=(path, url.query) if REVIEW_PAGE.fullmatch(path) else None)
             return
 
         self.send_error(404)
 
-    def relay(self, url, payload=None):
+    def relay(self, url, payload=None, page=None):
         headers = {"Accept": "*/*"}
         if payload is not None:
             headers["Content-Type"] = "application/json"
         request = Request(url, data=payload, headers=headers, method=self.command)
         try:
             with upstream.open(request, timeout=20) as response:
-                self.respond(response.status, response.headers.get("Content-Type"), response.read())
+                content_type = response.headers.get("Content-Type")
+                data = response.read()
+                if page and content_type and content_type.startswith("text/html") and self.command == "GET":
+                    data = replace_header(data, *page)
+                self.respond(response.status, content_type, data)
         except HTTPError as error:
             self.respond(error.code, error.headers.get("Content-Type"), error.read())
         except (OSError, URLError):

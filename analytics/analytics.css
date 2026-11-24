@@ -1,0 +1,115 @@
+.analytics-title {
+  padding-bottom: 32px;
+}
+
+#analytics [data-taxonomy]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.analytics-chart-controls .dropdown-menu {
+  --bs-dropdown-link-active-color: var(--on-primary);
+  --bs-dropdown-link-active-bg: var(--primary);
+}
+
+#analytics-dimensions .dropdown {
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* Keep the open Registry-style dropdown above the neighboring filter group. */
+#analytics-dimensions:has(.agrid-dropdown__menu.show) {
+  position: relative;
+  z-index: 3;
+}
+
+#analytics-dimensions .agrid-dropdown__menu {
+  width: max-content;
+  min-width: 0;
+  max-width: min(22rem, calc(100vw - 2rem));
+}
+
+#analytics-dimensions .agrid-dropdown__option {
+  white-space: normal;
+}
+
+#analytics .agrid-dropdown__option .form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.analytics-chart-controls [aria-checked="true"] {
+  background: var(--agrid-primary-soft-overlay);
+}
+
+.analytics-card {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.analytics-caption,
+.analytics-source {
+  font-size: .875rem;
+}
+
+.analytics-caption {
+  font-size: .75rem;
+}
+
+.analytics-plot {
+  min-width: 0;
+}
+
+.analytics-plot .table {
+  --bs-table-color: var(--on-background);
+  --bs-table-bg: var(--surface);
+  --bs-table-border-color: var(--border);
+  font-size: .875rem;
+}
+
+.analytics-plot .table > :not(caption) > * > * {
+  padding: .45rem .25rem;
+}
+
+.analytics-plot .progress-bar {
+  background: var(--primary);
+  border-radius: 0;
+}
+
+.analytics-plot .progress {
+  min-width: 3rem;
+  height: .5rem;
+  background: transparent;
+}
+
+.analytics-map {
+  position: relative;
+  background: var(--primary-light);
+  padding: .75rem;
+}
+
+.analytics-map:fullscreen {
+  display: grid;
+  align-items: center;
+}
+
+.analytics-map > button {
+  position: absolute;
+  inset: .5rem .5rem auto auto;
+  z-index: 2;
+}
+
+.analytics-map-notes {
+  font-size: .8125rem;
+  line-height: 1.45;
+}
+
+/* Analytics uses the Registry panel's filters without a text search. */
+#analytics-registry-filters .input-main-search {
+  display: none;
+}
+
+#analytics-registry-filters .input-main-search + .position-relative {
+  margin-top: 0 !important;
+}

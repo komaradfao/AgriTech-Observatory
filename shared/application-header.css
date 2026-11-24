@@ -1,0 +1,7 @@
+#observatory-application-header .app-navbar {
+  min-height: 3.75rem;
+}
+
+#observatory-application-header .navbar-nav .nav-link {
+  white-space: nowrap;
+}

@@ -1,0 +1,124 @@
+.registry-breadcrumb {
+  padding-block: 24px 32px;
+  font-size: .875rem;
+  line-height: 1.2;
+}
+
+.registry-breadcrumb .breadcrumb-item a {
+  max-width: none;
+}
+
+.analytics-title-copy,
+:where(#observatory-registry-breadcrumb + .container) main > .d-flex.justify-content-between:has(.title-highlight) > :first-child {
+  width: 100%;
+  max-width: 50rem;
+  min-width: 0;
+}
+
+.analytics-title-copy h1,
+:where(#observatory-registry-breadcrumb + .container) main > .d-flex.justify-content-between .title-highlight h1,
+:where([data-page="insights"].registry-breadcrumb + .container) main > div > .d-flex > section:first-child h1,
+:where([data-page="about"].registry-breadcrumb + .container) main > div > section:first-child > h1 {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.analytics-title-copy p,
+:where(#observatory-registry-breadcrumb + .container) main > .d-flex.justify-content-between .title-highlight p,
+:where([data-page="insights"].registry-breadcrumb + .container) main > div > .d-flex > section:first-child p {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+/* Move the captured heading row's divider into its copy column. */
+:where(#observatory-registry-breadcrumb + .container) main > .d-flex.justify-content-between:has(.title-highlight) {
+  padding-top: 0 !important;
+  border-bottom: 0 !important;
+  align-items: flex-start !important;
+}
+
+:where(#observatory-registry-breadcrumb + .container) main > .d-flex.justify-content-between .title-highlight {
+  padding-top: 0;
+}
+
+:where(#observatory-registry-breadcrumb + .container) main > .d-flex.justify-content-between .title-highlight::before {
+  content: none;
+}
+
+:where(#observatory-registry-breadcrumb + .container) main > .d-flex.justify-content-between .title-highlight > .gap-2 {
+  gap: 16px !important;
+}
+
+/* The two editorial categories have a captured breadcrumb inside the title row. */
+:where([data-page^="insights/category/"].registry-breadcrumb + .container) main > .d-flex > :first-child > div:has(nav[aria-label="Breadcrumb"]) {
+  display: none;
+}
+
+:where([data-page="insights"].registry-breadcrumb + .container) main > div > .d-flex > section:first-child,
+:where([data-page="about"].registry-breadcrumb + .container) main > div > section:first-child {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 0 !important;
+}
+
+:where([data-page="insights"].registry-breadcrumb + .container) main > div > .d-flex > section:first-child > .row {
+  --bs-gutter-x: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+:where([data-page="about"].registry-breadcrumb + .container) main > div > section:first-child > h1 {
+  width: 100%;
+  max-width: 50rem;
+}
+
+.analytics-title img,
+main > .d-flex.justify-content-between:has(.title-highlight)::after,
+:where([data-page="insights"].registry-breadcrumb + .container) main > div > .d-flex > section:first-child::after,
+:where([data-page="about"].registry-breadcrumb + .container) main > div > section:first-child::after {
+  max-width: 28%;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* Use the captured page title row without adding children to React-owned HTML. */
+main > .d-flex.justify-content-between:has(.title-highlight)::after,
+:where([data-page="insights"].registry-breadcrumb + .container) main > div > .d-flex > section:first-child::after,
+:where([data-page="about"].registry-breadcrumb + .container) main > div > section:first-child::after {
+  content: "";
+  width: 228px;
+  aspect-ratio: 228 / 130;
+  align-self: flex-start;
+  background: url("/analytics/header-logo.svg") center / contain no-repeat;
+}
+
+main > .d-flex.justify-content-between:has(.title-highlight) > :last-child:empty {
+  display: none;
+}
+
+@media (min-width: 576px) {
+  main > .d-flex.justify-content-between:has(.title-highlight) > :last-child:has(> button.d-sm-none) {
+    display: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .analytics-title-copy p,
+  :where(#observatory-registry-breadcrumb + .container) main > .d-flex.justify-content-between .title-highlight p,
+  :where([data-page="insights"].registry-breadcrumb + .container) main > div > .d-flex > section:first-child p {
+    font-size: 1rem;
+  }
+
+  .analytics-title img,
+  main > .d-flex.justify-content-between:has(.title-highlight)::after,
+  :where([data-page="insights"].registry-breadcrumb + .container) main > div > .d-flex > section:first-child::after,
+  :where([data-page="about"].registry-breadcrumb + .container) main > div > section:first-child::after {
+    max-width: 22%;
+  }
+
+  main > .d-flex.justify-content-between:has(.title-highlight) > :last-child:has(> button.d-sm-none) {
+    order: 1;
+  }
+}
