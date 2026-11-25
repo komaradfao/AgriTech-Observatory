@@ -9,7 +9,7 @@ ASSET_URL = re.compile(rb'''(?<=[\s"'\x60(,])/(?=(?:_next|analytics|shared|home)
 PROJECTS_API_URL = b'"/api/v1/'
 ROUTER = "_next/static/chunks/117-37e66007a6f0a3c0.js"
 STATIC_DIRECTORIES = {"_next", "en", "analytics", "shared", "home"}
-STATIC_EXTENSIONS = {".css", ".geojson", ".html", ".ico", ".jpg", ".js", ".json", ".png", ".svg", ".woff", ".woff2"}
+STATIC_EXTENSIONS = {".css", ".geojson", ".html", ".ico", ".jpg", ".js", ".json", ".png", ".svg", ".webp", ".woff", ".woff2"}
 ROOT_ASSETS = {"favicon.ico", "favicon.svg", "favicon-48.png", "apple-touch-icon.png", "manifest.json"}
 
 

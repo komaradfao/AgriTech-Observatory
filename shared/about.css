@@ -1,0 +1,78 @@
+/* About Us: page title, text blocks and team. The text reuses the Insights article blocks. */
+#about .analytics-title {
+  padding-bottom: 32px;
+}
+
+.about-block {
+  padding-block: var(--space-8);
+}
+
+/* Keep wide media from stretching the text grid on small screens. */
+#about .observer-copy > * {
+  min-width: 0;
+}
+
+.about-media img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.about-team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+  text-align: center;
+}
+
+@media (max-width: 575.98px) {
+  .about-team {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.about-member {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-1);
+}
+
+.about-member img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: var(--space-2);
+  object-fit: cover;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  outline: 3px solid #8dbbec;
+}
+
+.about-member-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.about-member-focus {
+  font-style: italic;
+  color: var(--on-background-secondary);
+}
+
+/* Text uses the centered Insights article column; nested blocks fill it. */
+#about .container > .observer-copy {
+  width: min(100%, 46rem);
+}
+
+#about .observer-copy .observer-copy {
+  width: 100%;
+  margin-inline: 0;
+}
+
+#about .about-intro {
+  padding-top: 0;
+}
+
+#about .about-block ul:not(.about-team) {
+  gap: var(--space-1);
+}

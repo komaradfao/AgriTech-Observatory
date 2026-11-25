@@ -9,6 +9,9 @@ section:has(> .container > .agrid-home-hero-stats) > :not(.container) {
 }
 
 section:has(> .container > .agrid-home-hero-stats) > .container {
+  /* Observatory logo artwork as the hero background, aligned to the bottom right of the content. */
+  background: var(--home-hero-logo, url("/shared/assets/big_logo_bg.svg"))
+    right calc(var(--bs-gutter-x, 1.5rem) * 0.5) bottom / auto 46% no-repeat;
   justify-content: flex-start !important;
   gap: var(--home-hero-content-gap, 3.1875rem) !important;
   padding-top: var(--home-hero-top-padding, 4.75rem) !important;
@@ -91,5 +94,12 @@ section:has(> .container > .agrid-home-hero-stats) .lead {
     --home-hero-panel-height: 0;
     --home-hero-panel-padding: 1rem;
     --home-hero-search-height: 44px;
+  }
+}
+
+/* Phones and tablets show the hero without the logo artwork. */
+@media (max-width: 991.98px) {
+  section:has(> .container > .agrid-home-hero-stats) {
+    --home-hero-logo: none;
   }
 }

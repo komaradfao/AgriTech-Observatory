@@ -289,15 +289,24 @@
     };
   }
 
+  const BAR_ROW = 28;
+
   function drawBars(card, points, parent, maximum) {
     const target = create("div", "");
     parent.append(target);
     const type = card.view === "Line" ? "line" : card.view === "Columns" ? "column" : "bar";
     const horizontal = type === "bar";
-    const height = horizontal ? Math.max(90, 28 * points.length + 14) : 250;
-    card.instances.push(Highcharts.chart(target, Highcharts.merge(chartOptions(card, height), {
+    // Highcharts truncates left-hand category labels to about a third of the chart width.
+    // A fixed width lets long names wrap; fitBarRows then makes room for the wrapped lines.
+    const labelWidth = Math.round(Math.min(180, Math.max(110, target.clientWidth * 0.4)));
+    const chart = Highcharts.chart(target, Highcharts.merge(chartOptions(card, horizontal ? barChartHeight(BAR_ROW, points.length) : 250), {
       chart: { type, spacing: [6, 42, 5, 3] },
-      xAxis: { categories: points.map(({ name }) => name), lineWidth: horizontal ? 0 : 1, tickLength: 0, labels: { style: { fontSize: "12px" } } },
+      xAxis: {
+        categories: points.map(({ name }) => name),
+        lineWidth: horizontal ? 0 : 1,
+        tickLength: 0,
+        labels: { style: horizontal ? { fontSize: "12px", width: `${labelWidth}px`, textOverflow: "none" } : { fontSize: "12px" } }
+      },
       yAxis: { min: 0, softMax: maximum, visible: !horizontal, title: { text: null } },
       plotOptions: {
         series: { pointWidth: horizontal ? 14 : undefined, borderWidth: 0, borderRadius: 0, dataLabels: { enabled: true, crop: false, overflow: "allow", style: { color: siteStyle("--on-background"), fontWeight: "normal", textOutline: "none" } } },
@@ -308,7 +317,22 @@
         color: colors[0],
         data: points.map(({ name, y }) => ({ y, color: ["Other", "Not specified"].includes(name) ? siteStyle("--on-background-secondary") : colors[0] }))
       }]
-    })));
+    }));
+    card.instances.push(chart);
+    return chart;
+  }
+
+  function barChartHeight(row, count) {
+    return Math.max(90, row * count + 14);
+  }
+
+  // Give every bar chart in a card the same row height, tall enough for its longest wrapped label.
+  function fitBarRows(barCharts) {
+    const labels = barCharts.flatMap((chart) => Object.values(chart.xAxis[0].ticks).map((tick) => tick.label));
+    const tallest = Math.max(0, ...labels.map((label) => label?.getBBox().height ?? 0));
+    const row = Math.max(BAR_ROW, Math.ceil(tallest) + 8);
+    if (row === BAR_ROW) return;
+    for (const chart of barCharts) chart.setSize(null, barChartHeight(row, chart.xAxis[0].categories.length), false);
   }
 
   function drawDonut(card, points, total) {
@@ -508,13 +532,15 @@
       card.plot.append(row);
       const midpoint = Math.ceil(card.points.length / 2);
       const maximum = Math.max(...card.points.map(({ y }) => y));
-      for (const group of [card.points.slice(0, midpoint), card.points.slice(midpoint)]) {
+      const columns = [card.points.slice(0, midpoint), card.points.slice(midpoint)].map((group) => {
         const col = create("div", "col-12 col-md-6");
         row.append(col);
-        drawBars(card, group, col, maximum);
-      }
+        return drawBars(card, group, col, maximum);
+      });
+      fitBarRows(columns);
     } else {
-      drawBars(card, card.points, card.plot);
+      const chart = drawBars(card, card.points, card.plot);
+      if (chart.inverted) fitBarRows([chart]);
     }
     card.controls.render(h(ChartControls, { card }));
   }

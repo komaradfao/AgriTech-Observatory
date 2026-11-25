@@ -1,0 +1,35 @@
+/* Runtime styles captured from the rendered AgriTech Observer page, shared by static Insights category pages. */
+.gVTHtl { position: absolute; right: 2rem; bottom: 0.75rem; max-width: min(22rem, 100% - 4rem); margin: 0px; color: rgb(255, 255, 255); font-size: 0.75rem; line-height: 1.35; text-align: right; text-shadow: rgba(0, 0, 0, 0.45) 0px 0.0625rem 0.1875rem; }
+@media (max-width: 767.98px) {
+  .gVTHtl { position: static; align-self: flex-end; max-width: 100%; }
+}
+.kwqvQm { width: 100%; }
+.iPKSgu { display: grid; grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: 24px; }
+@media (max-width: 1199px) {
+  .iPKSgu { grid-template-columns: repeat(3, minmax(0px, 1fr)); align-items: start; }
+}
+@media (max-width: 767px) {
+  .iPKSgu { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+}
+@media (max-width: 575px) {
+  .iPKSgu { grid-template-columns: 1fr; }
+}
+.hRyXav { min-width: 0px; }
+.fLxPVd { position: relative; height: 100%; min-height: 126px; border-radius: 5px; overflow: hidden; box-shadow: var(--agrid-shadow-soft); margin-bottom: 0px; }
+.fLxPVd .card-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fLxPVd .card-img-overlay { position: absolute; inset: 0px; z-index: 1; }
+.fLxPVd .title-link { color: var(--on-primary); text-decoration: none; }
+.fLxPVd:hover .title-link, .fLxPVd:focus-within .title-link, .fLxPVd .title-link:hover, .fLxPVd .title-link:focus { text-decoration: underline; }
+@media (max-width: 1199px) {
+  .fLxPVd { height: auto; min-height: 0px; }
+  .fLxPVd .card-image { position: absolute; inset: 0px; }
+  .fLxPVd .card-img-overlay { position: relative; inset: auto; }
+}
+.chopdZ { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; height: 100%; }
+.chopdZ .card-title { margin-bottom: 0px; width: 100%; text-align: left; font-family: "Open Sans", sans-serif; font-size: 20px; font-weight: 400; line-height: 27px; }
+@media (max-width: 1199px) {
+  .chopdZ { height: auto; }
+}
+.dgdxgq { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: var(--on-primary); line-height: 1; }
+.dgdxgq svg { display: block; width: 32px; height: 32px; line-height: 1; }
+.ZIEkr { flex: 1 1 0%; min-width: 0px; }

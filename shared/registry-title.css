@@ -4,6 +4,7 @@
   line-height: 1.2;
 }
 
+.registry-breadcrumb .breadcrumb-item,
 .registry-breadcrumb .breadcrumb-item a {
   max-width: none;
 }

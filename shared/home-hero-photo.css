@@ -3,6 +3,7 @@ section:has(> .container > .agrid-home-hero-stats) {
   --home-hero-height: 490px;
   --home-hero-background: #222;
   --home-hero-artwork-display: block;
+  --home-hero-logo: none;
   --home-hero-content-gap: 2.25rem;
   --home-hero-top-padding: 6.5rem;
   --home-hero-bottom-padding: 3rem;
@@ -21,14 +22,20 @@ section:has(> .container > .agrid-home-hero-stats) {
 
 :is(
   section:has(> .container > .agrid-home-hero-stats),
-  :where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section
+  :where(
+  [data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5,
+  [data-page="insights/category/agritech-observer"].registry-breadcrumb + .container main > div > div > .mb-5
+) > section
 ) > :first-child {
   background-image: var(--photo-hero-image, url("/shared/assets/home-hero-photo.jpg")) !important;
 }
 
 :is(
   section:has(> .container > .agrid-home-hero-stats),
-  :where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section
+  :where(
+  [data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5,
+  [data-page="insights/category/agritech-observer"].registry-breadcrumb + .container main > div > div > .mb-5
+) > section
 ) > :nth-child(2) {
   background: linear-gradient(
     90deg,
@@ -39,24 +46,62 @@ section:has(> .container > .agrid-home-hero-stats) {
   ) !important;
 }
 
-/* The featured Insight leaves the logo in the title area. */
-:where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section {
+/* Insights and the AgriTech Observer page share one featured-article hero; the logo stays in the title area. */
+:where(
+  [data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5,
+  [data-page="insights/category/agritech-observer"].registry-breadcrumb + .container main > div > div > .mb-5
+) > section {
   --photo-hero-image: url("/shared/assets/articles/Observer%201%20img%201.jpg");
   min-height: 490px !important;
   background: #222 !important;
 }
 
-:where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section > .container {
+/* The Observer page features the latest issue, so it keeps that issue's photo. */
+:where([data-page="insights/category/agritech-observer"].registry-breadcrumb + .container main > div > div > .mb-5) > section {
+  --photo-hero-image: url("/shared/assets/articles/Observer%202%20img%201.jpg");
+}
+
+:where(
+  [data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5,
+  [data-page="insights/category/agritech-observer"].registry-breadcrumb + .container main > div > div > .mb-5
+) > section > .container {
   justify-content: center !important;
   padding: 3rem calc(var(--bs-gutter-x, 1.5rem) * 0.5) !important;
 }
 
-:where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section > .container > .col-12 {
+:where(
+  [data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5,
+  [data-page="insights/category/agritech-observer"].registry-breadcrumb + .container main > div > div > .mb-5
+) > section > .container > .col-12 {
+  position: relative;
   max-width: 50rem;
   padding: 0 !important;
 }
 
-:where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section .container a:is(:hover, :focus-visible) {
+/* Stretch Read more over the featured Insight's text so the whole block opens the article. */
+:where(
+  [data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5,
+  [data-page="insights/category/agritech-observer"].registry-breadcrumb + .container main > div > div > .mb-5
+) > section > .container > .col-12 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+/* The category label stays above the link and is not clickable. */
+:where(
+  [data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5,
+  [data-page="insights/category/agritech-observer"].registry-breadcrumb + .container main > div > div > .mb-5
+) > section > .container > .col-12 > p:first-child {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+}
+
+:where(
+  [data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5,
+  [data-page="insights/category/agritech-observer"].registry-breadcrumb + .container main > div > div > .mb-5
+) > section .container a:is(:hover, :focus-visible) {
   text-decoration: underline !important;
 }
 
@@ -88,13 +133,19 @@ section:has(> .container > .agrid-home-hero-stats) > :nth-child(2)::after {
     --home-hero-search-height: 44px;
   }
 
-  :where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section {
+  :where(
+  [data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5,
+  [data-page="insights/category/agritech-observer"].registry-breadcrumb + .container main > div > div > .mb-5
+) > section {
     min-height: 0 !important;
   }
 
   :is(
     section:has(> .container > .agrid-home-hero-stats),
-    :where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section
+    :where(
+  [data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5,
+  [data-page="insights/category/agritech-observer"].registry-breadcrumb + .container main > div > div > .mb-5
+) > section
   ) > :nth-child(2) {
     background: rgb(34 34 34 / 70%) !important;
   }

@@ -21,8 +21,12 @@ BREADCRUMB_PAGES = {
     "insights": ("Insights", ""),
     "insights/category/agritech-observer": ("AgriTech Observer", "insights"),
     "insights/category/news": ("News", "insights"),
+    "insights/category/reports-and-publications": ("Reports and Publications", "insights"),
     "about": ("About Us", ""),
+    "farmer-lens/albania": ("Digital inclusion of farmers in Albania", "farmer-lens"),
 }
+# Parents that appear in breadcrumbs without a breadcrumb of their own.
+BREADCRUMB_PARENTS = {"farmer-lens": "Farmer Lens"}
 TITLE_ARTWORK_ROUTES = {"registry", "taxonomy", "analytics"}
 SEARCH_COPY = (b"Ask the Observatory", b"Search the Observatory")
 LANGUAGES = {
@@ -39,7 +43,7 @@ REGISTRY_LINKS = (
     ("/analytics", "Analytics"),
 )
 INSIGHTS_LINKS = (
-    ("/insights", "Insights"),
+    ("/insights", "All insights"),
     ("/insights/category/agritech-observer", "AgriTech Observer"),
     ("/insights/category/news", "News"),
     ("/insights/category/reports-and-publications", "Reports and Publications"),
@@ -69,8 +73,9 @@ def render_header(path, query):
         if code != locale
     )
     insights = section == "/insights" or section.startswith("/insights/")
-    registry = section and not insights and section != "/about"
+    farmer_lens = section == "/farmer-lens" or section.startswith("/farmer-lens/")
     about = section == "/about"
+    registry = section and not insights and not farmer_lens and not about
     return Template(HEADER_TEMPLATE.read_text(encoding="utf-8")).substitute(
         home=home,
         site_title="AgriTech Observatory",
@@ -83,6 +88,9 @@ def render_header(path, query):
         about=f"{home}/about",
         about_active=" active" if about else "",
         about_current=' aria-current="page"' if about else "",
+        farmer_lens=f"{home}/farmer-lens",
+        farmer_lens_active=" active" if farmer_lens else "",
+        farmer_lens_current=' aria-current="page"' if section == "/farmer-lens" else "",
     ).strip()
 
 
@@ -98,7 +106,7 @@ def replace_header(data, path, query=""):
         label, parent_route = BREADCRUMB_PAGES[section]
         parent = ""
         if parent_route:
-            parent_label, _ = BREADCRUMB_PAGES[parent_route]
+            parent_label = BREADCRUMB_PARENTS.get(parent_route) or BREADCRUMB_PAGES[parent_route][0]
             parent = f'<li class="breadcrumb-item"><a href="/en/{parent_route}">{parent_label}</a></li>'
         breadcrumb = (
             '<nav id="observatory-registry-breadcrumb" class="container registry-breadcrumb" '

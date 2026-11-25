@@ -1,0 +1,510 @@
+/* Farmer lens landing. The hero reuses the home hero; sections reuse the home section headings and cards. */
+#farmer-lens .farmer-lens-hero {
+  --home-hero-logo: none;
+  position: relative;
+  display: flex;
+  background: var(--surface);
+}
+
+#farmer-lens .farmer-lens-hero .lead {
+  color: var(--home-hero-copy-color, #545454);
+}
+
+.farmer-lens-intro {
+  max-width: 46rem;
+  color: var(--on-background);
+}
+
+/* The stats panel has no search here, so it sizes to its figures. */
+#farmer-lens .agrid-home-hero-stats {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 0;
+}
+
+.farmer-lens-band,
+.farmer-lens-section {
+  padding-block: 3rem;
+}
+
+.farmer-lens-band {
+  background: var(--line);
+}
+
+.farmer-lens-cards,
+.farmer-lens-six {
+  margin-top: 1.5rem;
+}
+
+.farmer-lens-flag {
+  display: block;
+  width: 64px;
+  height: 48px;
+}
+
+.farmer-lens-card-title {
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.farmer-lens-table-block {
+  margin-top: 1.5rem;
+}
+
+.farmer-lens-table-block + .farmer-lens-table-block {
+  margin-top: 3rem;
+}
+
+.farmer-lens-table-title {
+  margin-bottom: var(--space-3);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.farmer-lens-table {
+  min-width: 40rem;
+}
+
+.farmer-lens-table th[scope="col"] {
+  font-weight: 600;
+}
+
+.farmer-lens-table th[scope="row"] {
+  width: 55%;
+}
+
+.farmer-lens-unit {
+  display: block;
+  font-size: .875rem;
+  color: var(--on-background-secondary);
+}
+
+.farmer-lens-note {
+  margin: var(--space-3) 0 0;
+  font-size: .875rem;
+  text-align: right;
+  color: var(--on-background-secondary);
+}
+
+#farmer-lens-reading {
+  margin-top: var(--space-4);
+}
+
+#farmer-lens-reading .accordion-button {
+  background: var(--line);
+  color: var(--on-background);
+  box-shadow: none;
+}
+
+.farmer-lens-copy {
+  max-width: 58rem;
+  margin-top: 1.5rem;
+}
+
+.farmer-lens-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.farmer-lens-six {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.farmer-lens-six li {
+  padding: var(--space-4);
+  border-radius: 5px;
+  background: #e5ecf4;
+}
+
+@media (max-width: 991.98px) {
+  .farmer-lens-six {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .farmer-lens-six {
+    grid-template-columns: 1fr;
+  }
+
+  /* Keep the indicator visible while the country columns scroll sideways. */
+  .farmer-lens-table {
+    min-width: 34rem;
+  }
+
+  .farmer-lens-table tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 11rem;
+    min-width: 11rem;
+    background: var(--surface);
+    box-shadow: 1px 0 0 var(--border);
+  }
+
+  .farmer-lens-note {
+    text-align: left;
+  }
+}
+
+/* Country results pages (Farmer lens Albania). */
+.farmer-lens-country .farmer-lens-hero {
+  --home-hero-height: 0;
+  --home-hero-top-padding: 0.5rem;
+  --home-hero-bottom-padding: 3rem;
+}
+
+.farmer-lens-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  align-self: flex-start;
+  text-decoration: none;
+}
+
+.farmer-lens-link:hover,
+.farmer-lens-link:focus-visible {
+  text-decoration: underline;
+}
+
+.farmer-lens-country .agrid-stats-panel__link {
+  text-decoration: none;
+}
+
+.farmer-lens-accordion .accordion-button {
+  background: var(--line);
+  color: var(--on-background);
+  box-shadow: none;
+}
+
+.farmer-lens-accordion .accordion-body {
+  background: #f7f8f9;
+}
+
+.farmer-lens-accordion .accordion-header {
+  scroll-margin-top: calc(var(--farmer-filter-offset, 0px) + 6rem);
+}
+
+.farmer-lens-subtitle {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.farmer-lens-subtitle:first-child {
+  margin-top: 0;
+}
+
+.farmer-lens-boxes {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.farmer-lens-boxes--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.farmer-lens-boxes--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.farmer-lens-boxes li,
+.farmer-lens-context li,
+.farmer-lens-downloads li {
+  padding: var(--space-4);
+  border-radius: 5px;
+  background: #e5ecf4;
+}
+
+.farmer-lens-quota {
+  max-width: 34rem;
+  margin: var(--space-4) auto var(--space-2);
+}
+
+.farmer-lens-findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.farmer-finding {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: calc(10px + var(--space-4));
+  border-radius: 5px;
+  background: linear-gradient(#999, #999) left / 10px 100% no-repeat;
+}
+
+.farmer-finding h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.farmer-finding p {
+  margin: 0;
+}
+
+.farmer-lens-context {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.farmer-lens-context li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.farmer-context-value {
+  font-size: 2rem;
+  line-height: 1.35;
+  color: var(--primary);
+}
+
+.farmer-context-label {
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #545454;
+}
+
+.farmer-context-source {
+  font-size: .875rem;
+}
+
+.farmer-filter-bar {
+  position: sticky;
+  top: var(--farmer-filter-offset, 0px);
+  z-index: 5;
+  display: grid;
+  gap: var(--space-3);
+  margin: 1.5rem 0;
+  padding: var(--space-4);
+  border: 1px solid #d2d2d2;
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.farmer-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.farmer-filter-label {
+  font-weight: 600;
+}
+
+.farmer-filter-dropdowns,
+.farmer-filter-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.farmer-filter-showing,
+.farmer-filter-notice {
+  color: #6c757d;
+}
+
+.farmer-filter-notice {
+  margin: 0;
+  font-size: .875rem;
+}
+
+.farmer-lens-lede {
+  max-width: 50rem;
+}
+
+.farmer-lens-coming {
+  color: #6c757d;
+}
+
+.farmer-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.farmer-chart {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 1.5rem;
+  padding: var(--space-4);
+  border: 1px solid #d2d2d2;
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.farmer-chart-grid .farmer-chart {
+  margin-bottom: 0;
+}
+
+.farmer-chart-grid + .farmer-chart {
+  margin-top: 1.5rem;
+}
+
+.farmer-chart-title {
+  font-size: 1.25rem;
+}
+
+.farmer-chart-subtitle,
+.farmer-chart-note {
+  margin: 0;
+  font-size: .875rem;
+}
+
+.farmer-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  font-size: .875rem;
+}
+
+.farmer-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: var(--space-2);
+}
+
+.farmer-stack {
+  display: flex;
+  height: 36px;
+  overflow: hidden;
+}
+
+.farmer-stack span {
+  display: grid;
+  place-items: center;
+  border-right: 1px solid var(--surface);
+  font-size: .8125rem;
+  color: var(--surface);
+}
+
+.farmer-zone-key {
+  font-size: .875rem;
+}
+
+.farmer-bars li,
+.farmer-bar-axis {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 32px;
+  font-size: .875rem;
+}
+
+.farmer-bar-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px;
+  border-left: 1px solid #dee2e6;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #dee2e6 calc(25% - 1px) 25%);
+}
+
+.farmer-bar {
+  height: 16px;
+  background: var(--primary);
+}
+
+.farmer-bar-value {
+  font-size: .8125rem;
+}
+
+.farmer-bar-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: .75rem;
+}
+
+.farmer-chart-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: .75rem;
+}
+
+.farmer-lens-downloads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .farmer-lens-boxes--3,
+  .farmer-lens-findings,
+  .farmer-lens-downloads {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .farmer-lens-boxes--4,
+  .farmer-lens-context {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .farmer-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* A sticky filter bar would cover too much of a smaller screen. */
+  .farmer-filter-bar {
+    position: static;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .farmer-lens-boxes--3,
+  .farmer-lens-boxes--4,
+  .farmer-lens-findings,
+  .farmer-lens-context,
+  .farmer-lens-downloads {
+    grid-template-columns: 1fr;
+  }
+
+  .farmer-bars li,
+  .farmer-bar-axis {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .farmer-bar-axis > span:first-child {
+    display: none;
+  }
+}
+
+.farmer-filter-jumps a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  text-decoration: none;
+}
+
+.farmer-filter-jumps a:hover,
+.farmer-filter-jumps a:focus-visible {
+  text-decoration: underline;
+}
+
+.farmer-filter-jumps a::after {
+  content: "\F282";
+  font-family: bootstrap-icons;
+  font-size: .75rem;
+}
