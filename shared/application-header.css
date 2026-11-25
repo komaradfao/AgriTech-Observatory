@@ -1,4 +1,5 @@
 #observatory-application-header .app-navbar {
+  --bs-navbar-active-color: #545454;
   min-height: 3.75rem;
 }
 

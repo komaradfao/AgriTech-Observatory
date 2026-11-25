@@ -35,6 +35,9 @@
   ];
   const results = page.querySelector("#analytics-results");
   const retry = page.querySelector("#analytics-retry");
+  const filterBar = page.querySelector(".analytics-filter-bar");
+  const filterContent = filterBar.firstElementChild;
+  const appHeader = document.getElementById("observatory-application-header");
   const shown = new Set(charts.map(({ key }) => key));
   const cards = [];
   const number = new Intl.NumberFormat("en");
@@ -45,6 +48,27 @@
   let selectedFilters = {};
   let filterRoot;
   let bounds;
+
+  function updateStickyState() {
+    const headerHeight = appHeader?.offsetHeight ?? 0;
+    filterBar.toggleAttribute("data-stuck", Math.abs(filterBar.getBoundingClientRect().top - headerHeight) < 1);
+  }
+
+  function updateStickyFilters() {
+    const headerHeight = appHeader?.offsetHeight ?? 0;
+    const maxHeight = Math.max(128, Math.floor(window.innerHeight * 0.75 - headerHeight));
+    filterBar.style.setProperty("--analytics-header-height", `${headerHeight}px`);
+    filterBar.style.setProperty("--analytics-filter-max-height", `${maxHeight}px`);
+    filterBar.toggleAttribute("data-scroll", filterContent.offsetHeight > maxHeight);
+    updateStickyState();
+  }
+
+  const layoutObserver = new ResizeObserver(updateStickyFilters);
+  layoutObserver.observe(filterContent);
+  if (appHeader) layoutObserver.observe(appHeader);
+  window.addEventListener("resize", updateStickyFilters);
+  window.addEventListener("scroll", updateStickyState, { passive: true });
+  updateStickyFilters();
 
   function values(value) {
     if (Array.isArray(value)) return value.filter(Boolean);

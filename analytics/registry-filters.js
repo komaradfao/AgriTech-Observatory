@@ -84,16 +84,16 @@ function RegistryFilters({ filters, onChange }) {
     },
     filtersContent: list(configured.slice(5)),
     persistentFooterContent: chips.length > 0
-      ? h("div", { className: "d-flex flex-column gap-2 w-100" },
-        h("div", { className: "d-flex align-items-center gap-2" },
-          h("span", { className: "fw-semibold" }, "Selected filters:"),
+      ? h("div", { className: "analytics-selected-filters d-flex flex-column gap-2 w-100" },
+        h("span", { className: "fw-semibold" }, "Selected filters:"),
+        h("div", { className: "d-flex flex-wrap align-items-center gap-2" },
+          chips,
           h("button", {
             type: "button",
-            className: "btn btn-link ms-auto align-self-center fw-normal fs-6 p-0",
+            className: "btn btn-link fw-normal fs-6 p-0 text-nowrap",
             onClick: () => change({})
           }, "Clear all")
-        ),
-        h("div", { className: "d-flex flex-wrap gap-2" }, chips)
+        )
       ) : null
   });
 }

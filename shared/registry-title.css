@@ -91,7 +91,7 @@ main > .d-flex.justify-content-between:has(.title-highlight)::after,
   width: 228px;
   aspect-ratio: 228 / 130;
   align-self: flex-start;
-  background: url("/analytics/header-logo.svg") center / contain no-repeat;
+  background: url("/shared/assets/header-logo.svg") center / contain no-repeat;
 }
 
 main > .d-flex.justify-content-between:has(.title-highlight) > :last-child:empty {

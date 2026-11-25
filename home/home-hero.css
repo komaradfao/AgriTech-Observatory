@@ -1,0 +1,95 @@
+/* The captured home component is hydrated by Next.js. Scope styles to its stats hook. */
+section:has(> .container > .agrid-home-hero-stats) {
+  min-height: var(--home-hero-height, 467px) !important;
+  background: var(--home-hero-background, #fff) !important;
+}
+
+section:has(> .container > .agrid-home-hero-stats) > :not(.container) {
+  display: var(--home-hero-artwork-display, none);
+}
+
+section:has(> .container > .agrid-home-hero-stats) > .container {
+  justify-content: flex-start !important;
+  gap: var(--home-hero-content-gap, 3.1875rem) !important;
+  padding-top: var(--home-hero-top-padding, 4.75rem) !important;
+  padding-bottom: var(--home-hero-bottom-padding, 3.75rem) !important;
+}
+
+section:has(> .container > .agrid-home-hero-stats) > .container > :first-child {
+  max-width: 46rem;
+  gap: var(--home-hero-copy-gap, 1.25rem) !important;
+}
+
+section:has(> .container > .agrid-home-hero-stats) :is(h1, .lead) {
+  color: var(--home-hero-copy-color, #545454) !important;
+  line-height: 1.2;
+  opacity: 1 !important;
+}
+
+section:has(> .container > .agrid-home-hero-stats) h1 {
+  font-size: var(--home-hero-title-size, 2rem);
+}
+
+section:has(> .container > .agrid-home-hero-stats) .lead {
+  max-width: 38rem;
+  font-size: var(--home-hero-lead-size, 1.25rem);
+}
+
+.agrid-home-hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-hero-panel-gap, 1.4375rem);
+  width: min(100%, var(--home-hero-panel-width, 735px));
+  min-height: var(--home-hero-panel-height, 150px);
+  padding: var(--home-hero-panel-padding, 1.5rem);
+  border-radius: 5px;
+  background: var(--home-hero-panel-background, #f2f2f2);
+  box-shadow: none;
+}
+
+.agrid-home-hero-stats .agrid-stats-panel__grid {
+  gap: 1rem 1.5rem;
+}
+
+.agrid-home-hero-stats .agrid-stats-panel__value {
+  color: var(--home-hero-value-color, #116aab);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.agrid-home-hero-stats .agrid-stats-panel__label {
+  color: var(--home-hero-label-color, #545454);
+}
+
+.agrid-home-hero-stats .agrid-stats-panel__value-row .badge {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  font-size: 10px;
+}
+
+.agrid-home-hero-stats .agrid-stats-panel__footer {
+  margin-top: 0;
+}
+
+.agrid-home-hero-stats .input-main-search :is(.form-control, .btn) {
+  height: var(--home-hero-search-height, 34px);
+  padding-block: 0.25rem;
+}
+
+.agrid-home-hero-stats .agrid-stats-panel__link:is(:hover, :focus-visible) .agrid-stats-panel__label {
+  text-decoration: underline;
+}
+
+@media (max-width: 767.98px) {
+  section:has(> .container > .agrid-home-hero-stats) {
+    --home-hero-height: 0;
+    --home-hero-content-gap: 1.75rem;
+    --home-hero-top-padding: 2.5rem;
+    --home-hero-bottom-padding: 2.5rem;
+    --home-hero-lead-size: 1.125rem;
+    --home-hero-panel-height: 0;
+    --home-hero-panel-padding: 1rem;
+    --home-hero-search-height: 44px;
+  }
+}

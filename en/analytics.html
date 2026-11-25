@@ -29,22 +29,25 @@
       <h1 class="h2 fw-normal mb-3">Analytics</h1>
       <p class="mb-0">Analytical articles, news, publications and videos from the Observatory – one place to follow what's changing in digital agriculture across Europe and Central Asia.</p>
     </div>
-    <img src="/analytics/header-logo.svg" width="228" height="130" alt="">
+    <img src="/shared/assets/header-logo.svg" width="228" height="130" alt="">
   </div>
 
-  <section aria-label="Analytics filters" class="d-grid gap-3">
-    <div>
-      <div class="fw-semibold mb-1">Dimensions:</div>
-      <div id="analytics-dimensions"></div>
+  <div>
+    <section aria-label="Analytics filters" class="analytics-filter-bar">
+      <div class="analytics-filter-bar__content">
+        <div>
+          <div class="fw-semibold mb-2">Dimensions:</div>
+          <div id="analytics-dimensions"></div>
+        </div>
+        <div id="analytics-registry-filters"></div>
+      </div>
+    </section>
+    <div id="analytics-status" class="my-4 d-flex flex-wrap align-items-center gap-2">
+      <p class="mb-0" role="status" id="analytics-results">Loading Observatory data…</p>
+      <button class="btn btn-secondary btn-sm" type="button" id="analytics-retry" hidden>Try again</button>
     </div>
-    <div id="analytics-registry-filters"></div>
-  </section>
-  <div id="analytics-status" class="my-4 d-flex flex-wrap align-items-center gap-2">
-    <p class="mb-0" role="status" id="analytics-results">Loading Observatory data…</p>
-    <button class="btn btn-secondary btn-sm" type="button" id="analytics-retry" hidden>Try again</button>
+    <div id="analytics-charts" class="row g-4 mb-5" aria-label="Analytics charts"></div>
   </div>
-
-  <div id="analytics-charts" class="row g-4 mb-5" aria-label="Analytics charts"></div>
 
   <template id="analytics-card">
     <div class="col-12 col-lg-6">

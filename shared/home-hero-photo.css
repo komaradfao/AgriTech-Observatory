@@ -1,0 +1,106 @@
+/* Photo treatment for the home preview and the featured Insight. */
+section:has(> .container > .agrid-home-hero-stats) {
+  --home-hero-height: 490px;
+  --home-hero-background: #222;
+  --home-hero-artwork-display: block;
+  --home-hero-content-gap: 2.25rem;
+  --home-hero-top-padding: 6.5rem;
+  --home-hero-bottom-padding: 3rem;
+  --home-hero-copy-gap: 1.5625rem;
+  --home-hero-copy-color: #fff;
+  --home-hero-title-size: clamp(2rem, 4vw, 2.5rem);
+  --home-hero-panel-gap: 1.75rem;
+  --home-hero-panel-width: 600px;
+  --home-hero-panel-height: 0;
+  --home-hero-panel-padding: 0;
+  --home-hero-panel-background: transparent;
+  --home-hero-value-color: #fff;
+  --home-hero-label-color: #fff;
+  --home-hero-search-height: 38px;
+}
+
+:is(
+  section:has(> .container > .agrid-home-hero-stats),
+  :where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section
+) > :first-child {
+  background-image: var(--photo-hero-image, url("/shared/assets/home-hero-photo.jpg")) !important;
+}
+
+:is(
+  section:has(> .container > .agrid-home-hero-stats),
+  :where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section
+) > :nth-child(2) {
+  background: linear-gradient(
+    90deg,
+    rgb(34 34 34 / 86%),
+    rgb(34 34 34 / 70%) 32%,
+    rgb(34 34 34 / 25%) 58%,
+    transparent 76%
+  ) !important;
+}
+
+/* The featured Insight leaves the logo in the title area. */
+:where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section {
+  --photo-hero-image: url("/shared/assets/articles/Observer%201%20img%201.jpg");
+  min-height: 490px !important;
+  background: #222 !important;
+}
+
+:where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section > .container {
+  justify-content: center !important;
+  padding: 3rem calc(var(--bs-gutter-x, 1.5rem) * 0.5) !important;
+}
+
+:where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section > .container > .col-12 {
+  max-width: 50rem;
+  padding: 0 !important;
+}
+
+:where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section .container a:is(:hover, :focus-visible) {
+  text-decoration: underline !important;
+}
+
+section:has(> .container > .agrid-home-hero-stats) > :nth-child(2)::after {
+  position: absolute;
+  right: min(2.5vw, 36px);
+  bottom: 0;
+  width: min(35vw, 504px);
+  aspect-ratio: 504 / 376;
+  background: url("/shared/assets/big_logo_bg.svg") right bottom / contain no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+.agrid-home-hero-stats .agrid-stats-panel__footer {
+  order: -1;
+}
+
+.agrid-home-hero-stats .agrid-stats-panel__value-row .badge {
+  display: none !important;
+}
+
+@media (max-width: 767.98px) {
+  section:has(> .container > .agrid-home-hero-stats) {
+    --home-hero-height: 0;
+    --home-hero-content-gap: 1.5rem;
+    --home-hero-top-padding: 3rem;
+    --home-hero-copy-gap: 1rem;
+    --home-hero-search-height: 44px;
+  }
+
+  :where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section {
+    min-height: 0 !important;
+  }
+
+  :is(
+    section:has(> .container > .agrid-home-hero-stats),
+    :where([data-page="insights"].registry-breadcrumb + .container main > div > .d-flex > .mb-5) > section
+  ) > :nth-child(2) {
+    background: rgb(34 34 34 / 70%) !important;
+  }
+
+  section:has(> .container > .agrid-home-hero-stats) > :nth-child(2)::after {
+    width: min(49vw, 230px);
+    opacity: 0.55;
+  }
+}
