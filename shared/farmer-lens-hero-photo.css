@@ -1,0 +1,109 @@
+/* Farmer lens country page, default header: the Home photo hero with the Farmer lens label,
+   white figures without a panel, and the report link below them. */
+#farmer-lens.farmer-lens-country .farmer-lens-hero {
+  --home-hero-logo: none;
+  --home-hero-height: 490px;
+  --home-hero-background: #222 url("/shared/assets/home-hero-photo.jpg") center / cover no-repeat;
+  --home-hero-artwork-display: block;
+  --home-hero-top-padding: 3.5rem;
+  --home-hero-bottom-padding: 3.5rem;
+  --home-hero-copy-color: #fff;
+  --home-hero-panel-width: 600px;
+  --home-hero-panel-height: 0;
+  --home-hero-panel-padding: 0;
+  --home-hero-panel-background: transparent;
+  --home-hero-value-color: #fff;
+  --home-hero-label-color: #fff;
+}
+
+/* Darken the photo behind the text, and place the Observatory logo artwork at the bottom right. */
+#farmer-lens .farmer-lens-hero::before,
+#farmer-lens .farmer-lens-hero::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+#farmer-lens .farmer-lens-hero::before {
+  inset: 0;
+  background: linear-gradient(90deg, rgb(34 34 34 / 86%), rgb(34 34 34 / 70%) 32%, rgb(34 34 34 / 25%) 58%, transparent 76%);
+}
+
+/* As in Figma, the mosaic starts 140px right of the page centre and sits on the bottom edge. */
+#farmer-lens .farmer-lens-hero::after {
+  left: calc(50% + 140px);
+  bottom: 0;
+  width: 504px;
+  aspect-ratio: 504 / 438;
+  background: url("/shared/assets/farmer-lens/hero-mosaic.svg") left bottom / contain no-repeat;
+}
+
+#farmer-lens .farmer-lens-hero {
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+#farmer-lens .farmer-lens-hero > .container {
+  justify-content: center !important;
+  gap: 0 !important;
+}
+
+/* Lay the copy and the figures out as one column so the link can follow the figures. */
+#farmer-lens .farmer-lens-hero > .container > :first-child {
+  display: contents !important;
+}
+
+#farmer-lens .farmer-lens-eyebrow {
+  display: block;
+  margin-bottom: .75rem !important;
+  font-size: .875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+#farmer-lens .farmer-lens-hero h1 {
+  margin-bottom: .75rem !important;
+}
+
+#farmer-lens .farmer-lens-hero .lead {
+  margin-bottom: 2rem !important;
+}
+
+#farmer-lens .farmer-lens-hero .agrid-home-hero-stats {
+  order: 1;
+}
+
+#farmer-lens .farmer-lens-hero .farmer-lens-link {
+  order: 2;
+  margin-top: 2rem;
+  color: #fff;
+}
+
+#farmer-lens .farmer-lens-hero-credit {
+  position: absolute;
+  right: calc(var(--bs-gutter-x, 1.5rem) * 0.5 + 8px);
+  bottom: .5rem;
+  z-index: 2;
+  font-size: .75rem;
+  color: #fff;
+  text-shadow: 0 0 4px rgb(0 0 0 / 60%);
+}
+
+@media (max-width: 767.98px) {
+  #farmer-lens.farmer-lens-country .farmer-lens-hero {
+    --home-hero-height: 0;
+    --home-hero-top-padding: 2.5rem;
+  }
+
+  #farmer-lens .farmer-lens-hero::before {
+    background: rgb(34 34 34 / 70%);
+  }
+
+  #farmer-lens .farmer-lens-hero::after {
+    left: auto;
+    right: 0;
+    width: min(49vw, 230px);
+    opacity: .55;
+  }
+}

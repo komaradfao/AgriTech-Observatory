@@ -1,0 +1,53 @@
+/* Farmer lens country page, ?hero=title: the plain page title used on Analytics and the Registry,
+   with the Observatory logo cluster on the right and no figures panel. */
+#farmer-lens.farmer-lens-country .farmer-lens-hero {
+  --home-hero-logo: none;
+  --home-hero-bottom-padding: 2rem;
+}
+
+#farmer-lens .farmer-lens-hero > .container {
+  flex-direction: row !important;
+  align-items: flex-start;
+  justify-content: space-between !important;
+  gap: 1.5rem !important;
+}
+
+#farmer-lens .farmer-lens-hero > .container::after {
+  flex-shrink: 0;
+  width: 228px;
+  max-width: 28%;
+  aspect-ratio: 228 / 130;
+  background: url("/shared/assets/header-logo.svg") center / contain no-repeat;
+  content: "";
+}
+
+#farmer-lens .farmer-lens-hero > .container > :first-child {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: 50rem;
+  gap: 1rem !important;
+}
+
+#farmer-lens .farmer-lens-hero h1 {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+#farmer-lens .farmer-lens-hero .lead {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+#farmer-lens .farmer-lens-hero :is(.farmer-lens-link, .agrid-home-hero-stats) {
+  display: none !important;
+}
+
+@media (max-width: 575.98px) {
+  #farmer-lens .farmer-lens-hero .lead {
+    font-size: 1rem;
+  }
+
+  #farmer-lens .farmer-lens-hero > .container::after {
+    max-width: 22%;
+  }
+}

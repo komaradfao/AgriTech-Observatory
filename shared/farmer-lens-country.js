@@ -1,37 +1,21 @@
-// Farmer lens country page: data-table toggles, survey filters and section jump links.
-document.querySelectorAll("[data-table-toggle]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const table = document.getElementById(button.dataset.tableToggle);
-    const open = table.hidden;
-    table.hidden = !open;
-    button.setAttribute("aria-expanded", String(open));
-    button.textContent = open ? "Hide data table" : "Show data table";
-  });
-});
-
-// The preview has the survey totals only, so filters record the chosen group but charts keep showing all farmers.
-const showing = document.querySelector("[data-showing]");
+// Farmer lens country page: survey filters and section jump links. Charts are in farmer-lens-charts.js.
+// Survey filters use the Registry filter component from Analytics (analytics/registry-filters.js).
+// The preview has the survey totals only, so filters record the chosen groups but charts keep showing all farmers.
+const surveyFilters = [
+  { id: "gender", label: "Farmer: Gender", options: ["Women", "Men"] },
+  { id: "age", label: "Farmer: Age", options: ["18–29", "30–64", "65 and over"] },
+  { id: "education", label: "Farmer: Education", options: ["Primary", "Lower secondary", "Upper secondary (gymnasium, socio-cultural or vocational)", "Post-secondary, non-tertiary", "Higher education (bachelor’s or equivalent)", "Postgraduate"] },
+  { id: "zone", label: "Agroclimatic zone", options: ["Lowlands", "Intermediate", "Northern and Central Mountains", "Southern Mountains"] },
+  { id: "farm", label: "Farm type", options: ["Commercial", "Subsistence"] }
+];
 const notice = document.querySelector("[data-filter-notice]");
-const filters = [...document.querySelectorAll("[data-filter]")];
 
-function updateShowing() {
-  const chosen = filters.map((filter) => filter.dataset.value).filter(Boolean);
-  showing.textContent = chosen.length ? `Farmers who are: ${chosen.join(" · ")}` : "All 800 farmers surveyed";
-  notice.hidden = chosen.length === 0;
-}
-
-filters.forEach((filter) => {
-  const toggle = filter.querySelector(".dropdown-toggle");
-  filter.querySelectorAll(".dropdown-item").forEach((item) => {
-    item.addEventListener("click", () => {
-      filter.dataset.value = item.dataset.value;
-      filter.querySelectorAll(".dropdown-item").forEach((other) => other.classList.toggle("active", other === item));
-      toggle.textContent = `${filter.dataset.label}: ${item.dataset.value || "All"}`;
-      toggle.classList.toggle("active", Boolean(item.dataset.value));
-      updateShowing();
-    });
-  });
-});
+createRoot(document.getElementById("farmer-lens-filters")).render(h(RegistryFilters, {
+  filters: surveyFilters,
+  onChange: (selected) => {
+    notice.hidden = !Object.values(selected).some((values) => values.length);
+  }
+}));
 
 // Jump links and "See the chart" open the target section before scrolling to it.
 document.querySelectorAll("[data-open-section]").forEach((link) => {
@@ -42,7 +26,6 @@ document.querySelectorAll("[data-open-section]").forEach((link) => {
     event.preventDefault();
     if (!panel.classList.contains("show")) window.bootstrap?.Collapse.getOrCreateInstance(panel).show();
     // Land below the sticky site header and, where it sticks, the filter bar.
-    const filterBar = document.querySelector(".farmer-filter-bar");
     const barHeight = getComputedStyle(filterBar).position === "sticky" ? filterBar.offsetHeight : 0;
     const offset = (siteHeader?.offsetHeight ?? 0) + barHeight + 16;
     window.scrollTo({ top: heading.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
@@ -52,8 +35,17 @@ document.querySelectorAll("[data-open-section]").forEach((link) => {
 
 // Keep the sticky filter bar just below the sticky site header.
 const siteHeader = document.querySelector('div[style*="position:sticky"]');
+const filterBar = document.querySelector(".farmer-filter-bar");
 function updateFilterOffset() {
   document.documentElement.style.setProperty("--farmer-filter-offset", `${siteHeader?.offsetHeight ?? 0}px`);
+  updateStuck();
+}
+// As on Analytics, the bar gets a bottom border while it sticks under the header.
+function updateStuck() {
+  const stuck = getComputedStyle(filterBar).position === "sticky"
+    && Math.abs(filterBar.getBoundingClientRect().top - (siteHeader?.offsetHeight ?? 0)) < 1;
+  filterBar.toggleAttribute("data-stuck", stuck);
 }
 updateFilterOffset();
 window.addEventListener("resize", updateFilterOffset);
+window.addEventListener("scroll", updateStuck, { passive: true });

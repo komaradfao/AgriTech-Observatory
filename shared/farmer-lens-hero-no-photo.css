@@ -1,0 +1,17 @@
+/* Farmer lens country page, ?hero=no-photo: the light Home hero with the Farmer Lens logo on the right,
+   running from the title down to the figures panel. */
+#farmer-lens.farmer-lens-country .farmer-lens-hero {
+  --home-hero-logo: url("/shared/assets/farmer-lens/logo-farmer-lens.svg");
+}
+
+#farmer-lens.farmer-lens-country .farmer-lens-hero > .container {
+  background-position: right calc(var(--bs-gutter-x, 1.5rem) * 0.5) bottom var(--home-hero-bottom-padding);
+  background-size: 326px 280px;
+}
+
+/* Below 1200px the logo would run into the figures panel. */
+@media (max-width: 1199.98px) {
+  #farmer-lens.farmer-lens-country .farmer-lens-hero {
+    --home-hero-logo: none;
+  }
+}

@@ -129,6 +129,14 @@ class PreviewHandler(BaseHTTPRequestHandler):
                 data = data.replace(
                     b"</head>", b'<link rel="stylesheet" href="/shared/home-hero-photo.css"></head>', 1
                 )
+            # Farmer lens country pages show the photo header; ?hero=title or ?hero=no-photo swaps it, as on Home.
+            farmer_lens_hero = parse_qs(url.query).get("hero", [""])[0]
+            if relative == "en/farmer-lens/albania.html" and farmer_lens_hero in ("title", "no-photo"):
+                data = data.replace(
+                    b"/shared/farmer-lens-hero-photo.css",
+                    f"/shared/farmer-lens-hero-{farmer_lens_hero}.css".encode(),
+                    1,
+                )
             if relative == "en/registry.html":
                 data = set_registry_search(data, url.query)
             self.respond(200, mimetypes.guess_type(file)[0] or "application/octet-stream", data, relative)

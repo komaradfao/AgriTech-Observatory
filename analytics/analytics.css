@@ -118,6 +118,8 @@
 
 .analytics-map {
   position: relative;
+  /* Keep Leaflet's layered panes below the sticky filter bar. */
+  isolation: isolate;
   background: var(--primary-light);
   padding: .75rem;
 }
@@ -130,7 +132,33 @@
 .analytics-map > button {
   position: absolute;
   inset: .5rem .5rem auto auto;
-  z-index: 2;
+  z-index: 1001;
+}
+
+/* Leaflet's zoom buttons sit below the full-screen button. */
+.analytics-map .leaflet-top.leaflet-right {
+  top: 2.25rem;
+}
+
+.analytics-map-legend {
+  display: grid;
+  gap: .25rem;
+  min-width: 10rem;
+  padding: .5rem .75rem;
+  border-radius: .35rem;
+  background: var(--surface);
+  font-size: .75rem;
+  color: var(--on-background);
+}
+
+.analytics-map-legend__bar {
+  display: block;
+  height: .5rem;
+}
+
+.analytics-map-legend__labels {
+  display: flex;
+  justify-content: space-between;
 }
 
 .analytics-map-notes {

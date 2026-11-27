@@ -36,7 +36,7 @@ registryLanguage.use(registryModule(3949).Db).init({
   }
 });
 
-function RegistryFilters({ filters, onChange }) {
+function RegistryFilters({ filters, onChange, control }) {
   const [selected, setSelected] = useState({});
   const [activeDropdownId, setActiveDropdownId] = useState(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -44,6 +44,14 @@ function RegistryFilters({ filters, onChange }) {
   function change(next) {
     setSelected(next);
     onChange(next);
+  }
+
+  // Lets the Analytics map toggle a country the way the Registry map does.
+  if (control) {
+    control.toggle = (id, value) => {
+      const current = selected[id] ?? [];
+      change({ ...selected, [id]: current.includes(value) ? current.filter((item) => item !== value) : [...current, value] });
+    };
   }
 
   const configured = filters.map(({ id, label, options }) => ({

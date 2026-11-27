@@ -14,6 +14,8 @@ HEADER_BLOCK = re.compile(
 HEADER_ASSETS = (
     '<link rel="stylesheet" href="/shared/application-header.css">'
     '<script src="/shared/bootstrap.bundle.min.js" defer></script>'
+    # Data notes for Registry, Taxonomy and initiative pages; the script checks the page itself.
+    '<script src="/shared/data-notes.js" defer></script>'
 )
 BREADCRUMB_PAGES = {
     "registry": ("Registry", ""),

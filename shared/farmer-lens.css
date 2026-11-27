@@ -6,6 +6,32 @@
   background: var(--surface);
 }
 
+/* The landing hero matches the Albania no-photo header (farmer-lens-hero-no-photo.css): the Farmer Lens logo on the
+   right, from the title down to the figures panel. With no breadcrumb above it, it keeps the Home hero's top padding. */
+#farmer-lens:not(.farmer-lens-country) .farmer-lens-hero {
+  --home-hero-logo: url("/shared/assets/farmer-lens/logo-farmer-lens.svg");
+  --home-hero-height: 0;
+  --home-hero-bottom-padding: 3rem;
+}
+
+#farmer-lens:not(.farmer-lens-country) .farmer-lens-hero > .container {
+  background-position: right calc(var(--bs-gutter-x, 1.5rem) * 0.5) bottom var(--home-hero-bottom-padding);
+  background-size: 326px 280px;
+}
+
+/* Between 992 and 1199px the logo is two-thirds of its size; smaller screens hide it, as on Home. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #farmer-lens:not(.farmer-lens-country) .farmer-lens-hero > .container {
+    background-size: 215px 185px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  #farmer-lens:not(.farmer-lens-country) .farmer-lens-hero {
+    --home-hero-logo: none;
+  }
+}
+
 #farmer-lens .farmer-lens-hero .lead {
   color: var(--home-hero-copy-color, #545454);
 }
@@ -29,6 +55,11 @@
 
 .farmer-lens-band {
   background: var(--line);
+}
+
+/* Two white sections in a row share one gap instead of stacking both paddings. */
+.farmer-lens-section + .farmer-lens-section {
+  padding-top: 0;
 }
 
 .farmer-lens-cards,
@@ -150,11 +181,16 @@
   }
 }
 
-/* Country results pages (Farmer lens Albania). */
+/* Country results pages (Farmer lens Albania). The page links farmer-lens-hero-photo.css (the default header);
+   ?hero=title and ?hero=no-photo swap it for farmer-lens-hero-title.css or farmer-lens-hero-no-photo.css. */
 .farmer-lens-country .farmer-lens-hero {
   --home-hero-height: 0;
   --home-hero-top-padding: 0.5rem;
   --home-hero-bottom-padding: 3rem;
+}
+
+.farmer-lens-eyebrow {
+  display: none;
 }
 
 .farmer-lens-link {
@@ -172,6 +208,11 @@
 
 .farmer-lens-country .agrid-stats-panel__link {
   text-decoration: none;
+}
+
+/* "Click here to download" looks like the plain labels beside it, so the underline marks it as a link. */
+.farmer-lens-country .agrid-stats-panel__link .agrid-stats-panel__label {
+  text-decoration: underline;
 }
 
 .farmer-lens-accordion .accordion-button {
@@ -219,9 +260,15 @@
   background: #e5ecf4;
 }
 
+/* The quota table stays narrow and centred. */
 .farmer-lens-quota {
   max-width: 34rem;
   margin: var(--space-4) auto var(--space-2);
+}
+
+/* Narrow tables (quotas, and the chart data tables shown before the charts are drawn) fit their space instead of the landing page's 40rem minimum. */
+:is(.farmer-survey-chart, .farmer-lens-quota) .farmer-lens-table {
+  min-width: 0;
 }
 
 .farmer-lens-findings {
@@ -281,45 +328,69 @@
   font-size: .875rem;
 }
 
+/* Survey filters: the Analytics filter bar (Registry filter component), plus a Go to row for the result sections.
+   As on Analytics, the bar is white and shows a bottom border while it sticks under the header. */
 .farmer-filter-bar {
   position: sticky;
   top: var(--farmer-filter-offset, 0px);
-  z-index: 5;
+  z-index: 10;
   display: grid;
   gap: var(--space-3);
-  margin: 1.5rem 0;
-  padding: var(--space-4);
-  border: 1px solid #d2d2d2;
-  border-radius: 5px;
+  margin-top: 1.5rem;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid transparent;
   background: var(--surface);
 }
 
-.farmer-filter-row {
+.farmer-filter-bar[data-stuck] {
+  border-bottom-color: var(--border);
+}
+
+/* No text search and no Additional Filters: the survey has five filters, all shown. */
+#farmer-lens-filters .input-main-search,
+#farmer-lens-filters .dynamic-search-collapse {
+  display: none;
+}
+
+/* As in Figma, the rows read Filters, Go to, Selected filters. The component's wrappers are flattened
+   so its filter row and selected-filters row become rows of the bar and can sit either side of Go to. */
+#farmer-lens-filters,
+#farmer-lens-filters > div,
+#farmer-lens-filters .input-main-search + .position-relative {
+  display: contents;
+}
+
+#farmer-lens-filters .position-relative > :has(.analytics-selected-filters) {
+  order: 1;
+}
+
+#farmer-lens .agrid-dropdown__option .form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.farmer-filter-status {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-4);
+  margin: var(--space-4) 0 1.5rem;
 }
 
-.farmer-filter-label {
-  font-weight: 600;
-}
-
-.farmer-filter-dropdowns,
-.farmer-filter-jumps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-}
-
-.farmer-filter-showing,
-.farmer-filter-notice {
-  color: #6c757d;
-}
-
+/* The notice is a design-system danger pill (white on #dc3545, 4.5:1) that can wrap on narrow screens. */
 .farmer-filter-notice {
   margin: 0;
-  font-size: .875rem;
+  padding: .3rem .75rem;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+}
+
+@media (max-width: 575.98px) {
+  #farmer-lens-filters .position-relative > div > .d-flex.flex-wrap {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
 }
 
 .farmer-lens-lede {
@@ -330,116 +401,21 @@
   color: #6c757d;
 }
 
+/* Cards in a row share one height, as on Analytics. */
 .farmer-chart-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
   gap: 1.5rem;
 }
 
-.farmer-chart {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0 0 1.5rem;
-  padding: var(--space-4);
-  border: 1px solid #d2d2d2;
-  border-radius: 5px;
-  background: var(--surface);
-}
-
-.farmer-chart-grid .farmer-chart {
-  margin-bottom: 0;
-}
-
-.farmer-chart-grid + .farmer-chart {
+/* Survey charts use the Analytics card (analytics.css); this only spaces out full-width cards in the accordion. */
+.farmer-chart-grid + .farmer-survey-chart,
+.accordion-body > .farmer-survey-chart + .farmer-survey-chart {
   margin-top: 1.5rem;
 }
 
-.farmer-chart-title {
-  font-size: 1.25rem;
-}
-
-.farmer-chart-subtitle,
-.farmer-chart-note {
-  margin: 0;
+.farmer-chart-key {
   font-size: .875rem;
-}
-
-.farmer-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
-  margin: 0;
-  font-size: .875rem;
-}
-
-.farmer-swatch {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-right: var(--space-2);
-}
-
-.farmer-stack {
-  display: flex;
-  height: 36px;
-  overflow: hidden;
-}
-
-.farmer-stack span {
-  display: grid;
-  place-items: center;
-  border-right: 1px solid var(--surface);
-  font-size: .8125rem;
-  color: var(--surface);
-}
-
-.farmer-zone-key {
-  font-size: .875rem;
-}
-
-.farmer-bars li,
-.farmer-bar-axis {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: center;
-  gap: var(--space-4);
-  min-height: 32px;
-  font-size: .875rem;
-}
-
-.farmer-bar-track {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  height: 32px;
-  border-left: 1px solid #dee2e6;
-  background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #dee2e6 calc(25% - 1px) 25%);
-}
-
-.farmer-bar {
-  height: 16px;
-  background: var(--primary);
-}
-
-.farmer-bar-value {
-  font-size: .8125rem;
-}
-
-.farmer-bar-ticks {
-  display: flex;
-  justify-content: space-between;
-  font-size: .75rem;
-}
-
-.farmer-chart-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  font-size: .75rem;
 }
 
 .farmer-lens-downloads {
@@ -479,32 +455,9 @@
   .farmer-lens-downloads {
     grid-template-columns: 1fr;
   }
-
-  .farmer-bars li,
-  .farmer-bar-axis {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .farmer-bar-axis > span:first-child {
-    display: none;
-  }
 }
 
-.farmer-filter-jumps a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  text-decoration: none;
-}
-
-.farmer-filter-jumps a:hover,
-.farmer-filter-jumps a:focus-visible {
+/* The five Go to links are always underlined. */
+.farmer-filter-bar nav a {
   text-decoration: underline;
-}
-
-.farmer-filter-jumps a::after {
-  content: "\F282";
-  font-family: bootstrap-icons;
-  font-size: .75rem;
 }
