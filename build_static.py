@@ -37,6 +37,8 @@ SNAPSHOTS = {
     ),
 }
 STATIC_SCRIPT = '<script src="/shared/static-site.js"></script>'
+# The prototype is shared by link only; ask search engines not to list or follow its pages.
+NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 HERO_VALUES = ("photo", "title", "no-photo", "narrow", "wide")
 STYLESHEET = re.compile(rb'<link rel="stylesheet" href="(/[^"]+)">')
 NEXT_ASSET = re.compile(r'/_next/static/[A-Za-z0-9_\-./\[\]%]+?\.(?:js|css|woff2?|png|svg|jpg|webp)')
@@ -102,7 +104,7 @@ def export_page(out, relative, prefix):
     script = STATIC_SCRIPT.replace("></script>", f"{attributes}></script>", 1)
     # Where the preview server adds its assets: React reports a hydration error for elements earlier in <head>.
     # The pages request Registry data only after hydration, so the script is in place by then.
-    data = data.replace(b"</head>", script.encode() + b"</head>", 1)
+    data = data.replace(b"</head>", (NOINDEX + script).encode() + b"</head>", 1)
     target = write(out, relative, data, prefix)
     # Pages that are also folders (en/insights/...) are requested with a trailing slash as well.
     if (ROOT / relative.removesuffix(".html")).is_dir():
@@ -114,7 +116,7 @@ def redirect_page(target):
     """A static stand-in for the server's redirects, keeping the query string and hash."""
     target_json = json.dumps(target)
     return (
-        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">" + NOINDEX +
         f"<meta http-equiv=\"refresh\" content=\"0; url={escape(target, quote=True)}\">"
         f"<script>location.replace({target_json} + location.search + location.hash)</script>"
         f"<title>AgriTech Observatory</title></head><body><a href=\"{escape(target, quote=True)}\">"
@@ -128,7 +130,7 @@ def not_found_page(prefix):
     review_json = json.dumps(REVIEW)
     return (
         "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
-        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" + NOINDEX +
         "<title>Page not in the prototype | AgriTech Observatory</title>"
         "<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;"
         "line-height:1.5;color:#212529;background:#fff}a{color:#116aab}</style></head><body>"
