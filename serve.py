@@ -70,6 +70,11 @@ def render_file(relative, path, query="", url_prefix=""):
         data = data.replace(
             b"</head>", b'<link rel="stylesheet" href="/shared/home-hero-photo.css"></head>', 1
         )
+    # ?hero=no-graphic: the default home hero without the Observatory logo artwork.
+    if relative == "en/index.html" and hero == "no-graphic":
+        data = data.replace(
+            b"</head>", b'<link rel="stylesheet" href="/home/home-hero-no-graphic.css"></head>', 1
+        )
     # Farmer lens country pages show the photo header; ?hero=title, ?hero=no-photo or ?hero=narrow swaps it.
     if relative == "en/farmer-lens/albania.html" and hero in ("title", "no-photo", "narrow"):
         data = data.replace(
