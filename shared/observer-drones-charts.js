@@ -1,3 +1,6 @@
+// FAOSTYLE numbers: non-breaking spaces between thousands and a decimal point.
+Highcharts.setOptions({ lang: { thousandsSep: "\u00a0", decimalPoint: "." } });
+
 // Counts from the article's three figures, in the order used by the design.
 const observerCharts = [
   {

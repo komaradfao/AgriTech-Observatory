@@ -75,11 +75,6 @@ section:has(> .container > .agrid-home-hero-stats) .lead {
   margin-top: 0;
 }
 
-.agrid-home-hero-stats .input-main-search :is(.form-control, .btn) {
-  height: var(--home-hero-search-height, 34px);
-  padding-block: 0.25rem;
-}
-
 .agrid-home-hero-stats .agrid-stats-panel__link:is(:hover, :focus-visible) .agrid-stats-panel__label {
   text-decoration: underline;
 }
@@ -93,7 +88,6 @@ section:has(> .container > .agrid-home-hero-stats) .lead {
     --home-hero-lead-size: 1.125rem;
     --home-hero-panel-height: 0;
     --home-hero-panel-padding: 1rem;
-    --home-hero-search-height: 44px;
   }
 }
 

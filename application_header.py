@@ -16,6 +16,9 @@ HEADER_ASSETS = (
     '<script src="/shared/bootstrap.bundle.min.js" defer></script>'
     # Data notes for Registry, Taxonomy and initiative pages; the script checks the page itself.
     '<script src="/shared/data-notes.js" defer></script>'
+    # The Analytics teaser on Registry and initiative pages; the script checks the page itself.
+    '<link rel="stylesheet" href="/analytics/registry-analytics.css">'
+    '<script src="/analytics/registry-analytics.js" defer></script>'
 )
 BREADCRUMB_PAGES = {
     "registry": ("Registry", ""),
@@ -31,6 +34,12 @@ BREADCRUMB_PAGES = {
 BREADCRUMB_PARENTS = {"farmer-lens": "Farmer Lens"}
 TITLE_ARTWORK_ROUTES = {"registry", "taxonomy", "analytics"}
 SEARCH_COPY = (b"Ask the Observatory", b"Search the Observatory")
+# The Analytics teaser on the Registry describes the search; initiative pages keep "this entry".
+ANALYTICS_COPY = b'analyticsSectionDescription:"Explore analytics related to this entry"'
+REGISTRY_ANALYTICS_COPY = (
+    b'get analyticsSectionDescription(){return/\\/registry\\/?$/.test(location.pathname)'
+    b'?"Explore analytics related to your search":"Explore analytics related to this entry"}'
+)
 LANGUAGES = {
     "en": "English",
     "ar": "العربية",
@@ -149,6 +158,6 @@ def use_application_header(data):
         b'className:"container registry-breadcrumb","aria-label":"Breadcrumb",'
         b'"data-page":page,dangerouslySetInnerHTML:{__html:markup}}):null};return;'
     )
-    return data.replace(*SEARCH_COPY).replace(header, header + replacement, 1).replace(
-        subheader, subheader + breadcrumb, 1
-    )
+    return data.replace(*SEARCH_COPY).replace(ANALYTICS_COPY, REGISTRY_ANALYTICS_COPY, 1).replace(
+        header, header + replacement, 1
+    ).replace(subheader, subheader + breadcrumb, 1)

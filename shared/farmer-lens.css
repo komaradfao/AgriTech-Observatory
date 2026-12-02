@@ -123,6 +123,14 @@
   margin-top: var(--space-4);
 }
 
+/* As in the FAO Design System Figma (Accordions): 54px headers (16px above and below the title) and square corners. */
+#farmer-lens-reading,
+.farmer-lens-accordion {
+  --bs-accordion-btn-padding-y: 1rem;
+  --bs-accordion-border-radius: 0;
+  --bs-accordion-inner-border-radius: 0;
+}
+
 #farmer-lens-reading .accordion-button {
   background: var(--line);
   color: var(--on-background);

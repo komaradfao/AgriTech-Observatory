@@ -27,6 +27,22 @@ API_SEARCH = {"/api/v1/projects/search", "/api/v1/projects/search/countries"}
 REVIEW_PAGE = re.compile(r"/(?:en|ar|es|fr|ru|zh)(?:/[^/]+)*")
 ORIGINAL_API = REGISTRY_API.encode()
 API_BUNDLE = "_next/static/chunks/229-d85d0b9f21fcef7d.js"
+# Pages with a ?hero=narrow option; the Farmer lens country page swaps its own header stylesheet instead.
+NARROW_HERO_PAGES = {
+    "en/index.html",
+    "en/insights.html",
+    "en/insights/category/agritech-observer.html",
+    "en/farmer-lens.html",
+    "en/insights/how-farmers-learn-in-the-digital-age-international-day-special.html",
+    "en/insights/drones-for-smallholders.html",
+}
+# Insights and the AgriTech Observer pages show the narrow hero by default; ?hero=wide shows the full-width one.
+NARROW_BY_DEFAULT = {
+    "en/insights.html",
+    "en/insights/category/agritech-observer.html",
+    "en/insights/how-farmers-learn-in-the-digital-age-international-day-special.html",
+    "en/insights/drones-for-smallholders.html",
+}
 
 
 def set_registry_search(data, query):
@@ -125,17 +141,24 @@ class PreviewHandler(BaseHTTPRequestHandler):
                 data = use_application_header(data)
             if file.suffix == ".html" and REVIEW_PAGE.fullmatch(path):
                 data = replace_header(data, path.removesuffix(".html"), url.query)
-            if relative == "en/index.html" and parse_qs(url.query).get("hero") == ["photo"]:
+            hero = parse_qs(url.query).get("hero", [""])[0]
+            if relative == "en/index.html" and hero == "photo":
                 data = data.replace(
                     b"</head>", b'<link rel="stylesheet" href="/shared/home-hero-photo.css"></head>', 1
                 )
-            # Farmer lens country pages show the photo header; ?hero=title or ?hero=no-photo swaps it, as on Home.
-            farmer_lens_hero = parse_qs(url.query).get("hero", [""])[0]
-            if relative == "en/farmer-lens/albania.html" and farmer_lens_hero in ("title", "no-photo"):
+            # Farmer lens country pages show the photo header; ?hero=title, ?hero=no-photo or ?hero=narrow swaps it.
+            if relative == "en/farmer-lens/albania.html" and hero in ("title", "no-photo", "narrow"):
                 data = data.replace(
                     b"/shared/farmer-lens-hero-photo.css",
-                    f"/shared/farmer-lens-hero-{farmer_lens_hero}.css".encode(),
+                    b"/shared/hero-narrow.css" if hero == "narrow" else f"/shared/farmer-lens-hero-{hero}.css".encode(),
                     1,
+                )
+            # ?hero=narrow: the narrow Hero from the FAO Design System Figma (shared/hero-narrow.css).
+            elif relative in NARROW_HERO_PAGES and (
+                hero == "narrow" or (relative in NARROW_BY_DEFAULT and hero != "wide")
+            ):
+                data = data.replace(
+                    b"</head>", b'<link rel="stylesheet" href="/shared/hero-narrow.css"></head>', 1
                 )
             if relative == "en/registry.html":
                 data = set_registry_search(data, url.query)

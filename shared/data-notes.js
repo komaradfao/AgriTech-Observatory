@@ -3,6 +3,7 @@
 // put back, or removed, when the visitor moves between pages without a full reload.
 (() => {
   const source = "/shared/data-notes.html";
+  const styles = "/shared/data-notes.css";
   let notes;
   let loading;
 
@@ -13,13 +14,14 @@
       || !!document.querySelector('main header nav[aria-label="Breadcrumb"] a[href$="/registry"]');
   }
 
-  // After the page's own content: after the Analytics charts, before the grey Taxonomy band where there is one,
+  // After the page's own content: after the Analytics charts, after the grey Taxonomy band where there is one,
   // else at the end of the page.
   function placement(main) {
     const charts = main.querySelector("#analytics-charts");
     if (charts) return [charts.parentNode, charts.nextSibling];
-    const band = [...main.querySelectorAll('div[style*="100vw"]')].find((node) => node.querySelector('a[href$="/taxonomy"]'));
-    if (band) return [band.parentNode, band];
+    // Initiative pages put the band after <main>, so look through the whole page.
+    const band = [...document.querySelectorAll('div[style*="100vw"]')].find((node) => node.querySelector('a[href$="/taxonomy"]'));
+    if (band) return [band.parentNode, band.nextSibling];
     const container = main.querySelector(":scope > .container, :scope > div > .container") || main.lastElementChild || main;
     return [container, null];
   }
@@ -33,6 +35,12 @@
   }
 
   function load() {
+    if (!loading) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = styles;
+      document.head.append(link);
+    }
     loading ??= fetch(source)
       .then((response) => (response.ok ? response.text() : Promise.reject(response.status)))
       .then((html) => {
@@ -45,12 +53,44 @@
     return loading;
   }
 
+  // As on Analytics, the Registry and initiative maps link to the FAO Disclaimers section instead of repeating it.
+  function openDisclaimers(event) {
+    event.preventDefault();
+    load().then(() => {
+      const panel = document.getElementById("data-notes-disclaimers");
+      const item = panel?.closest(".accordion-item");
+      if (!item) return;
+      window.bootstrap?.Collapse.getOrCreateInstance(panel, { toggle: false }).show();
+      // Land below the sticky site header.
+      const offset = (document.getElementById("observatory-application-header")?.offsetHeight ?? 0) + 16;
+      window.scrollTo({ top: item.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
+      item.querySelector(".accordion-button")?.focus({ preventScroll: true });
+    });
+  }
+
+  // Under the Registry map, and under the map in an initiative page's header.
+  function addMapLink() {
+    const viewport = /\/registry\/?$/.test(location.pathname)
+      ? document.querySelector("main .agrid-map-card__viewport")
+      : document.querySelector("main header .leaflet-container")?.parentElement;
+    if (!viewport || viewport.nextElementSibling?.classList.contains("data-notes-map-link")) return;
+    const paragraph = document.createElement("p");
+    paragraph.className = "data-notes-map-link mt-2 mb-0";
+    const link = document.createElement("a");
+    link.href = "#data-notes-disclaimers";
+    link.textContent = "FAO Disclaimers";
+    link.addEventListener("click", openDisclaimers);
+    paragraph.append(link);
+    viewport.after(paragraph);
+  }
+
   function update() {
     const main = document.querySelector("main");
     if (!main || !isDataPage()) {
       notes?.remove();
       return;
     }
+    addMapLink();
     load().then((element) => {
       const [parent, before] = placement(main);
       const inPlace = element.parentNode === parent && (element === before || element.nextSibling === before);

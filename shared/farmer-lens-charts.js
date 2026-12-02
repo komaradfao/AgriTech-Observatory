@@ -2,6 +2,8 @@
 // a Chart type menu, CSV/PNG/JPEG downloads and Copy citation. Each card's data table is the data source and
 // the fallback when scripts do not run.
 (() => {
+  // FAOSTYLE numbers: non-breaking spaces between thousands and a decimal point.
+  Highcharts.setOptions({ lang: { thousandsSep: "\u00a0", decimalPoint: "." } });
   const page = document.getElementById("farmer-lens");
   const siteStyle = (token) => getComputedStyle(page).getPropertyValue(token).trim();
   // Same palette as the Analytics charts.

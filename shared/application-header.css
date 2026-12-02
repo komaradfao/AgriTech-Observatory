@@ -6,3 +6,9 @@
 #observatory-application-header .navbar-nav .nav-link {
   white-space: nowrap;
 }
+
+/* Leaflet stacks its map layers at z-index 400 and up, above the sticky header (20). Each map keeps its layers
+   to itself, so the header's menus open over Registry and initiative maps. */
+.leaflet-container {
+  isolation: isolate;
+}

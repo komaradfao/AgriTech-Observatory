@@ -41,7 +41,10 @@
   const appHeader = document.getElementById("observatory-application-header");
   const shown = new Set(charts.map(({ key }) => key));
   const cards = [];
-  const number = new Intl.NumberFormat("en");
+  // FAOSTYLE numbers: non-breaking spaces between thousands (1 031) and a decimal point.
+  const grouped = new Intl.NumberFormat("en");
+  const number = { format: (value) => grouped.format(value).replace(/,/g, "\u00a0") };
+  Highcharts.setOptions({ lang: { thousandsSep: "\u00a0", decimalPoint: "." } });
   const labelSort = new Intl.Collator("en", { numeric: true });
   // Ordered so neighbouring donut slices differ in lightness as well as hue,
   // which keeps them apart for protanopia, deuteranopia and tritanopia.

@@ -1,0 +1,254 @@
+/* ?hero=narrow: the FAO Design System Hero Banner (design-system.fao.org/components/hero-banners; Figma "Hero",
+   width=narrow). serve.py loads it on Home, Insights, the AgriTech Observer page and its two articles, and the
+   Farmer lens pages.
+   The captured Insights hero is the wide variant.
+   - The photo sits in the content column as a card with 5px corners. As in .hero-banner, the card's minimum height
+     is 60% of the screen on phones, then 295px, 398px and 475px from 768, 992 and 1200px. The photo darkens
+     towards the bottom: black from 0 to 80%.
+   - The copy sits in .hero-caption's box: #1c4767 at 80%, 16px padding, no border.
+   - Title 20px with a 28px line, light 16px text, and the category and date as 12px bold uppercase labels.
+   - As in the Figma Hero, the photo credit sits below the box. */
+
+:root {
+  --hero-narrow-width: calc(100vw - 24px);
+  --hero-narrow-height: 60vh;
+}
+
+/* The width of the content column at each breakpoint, so pages without a .container around the hero line up too. */
+@media (min-width: 576px) { :root { --hero-narrow-width: 516px; } }
+@media (min-width: 768px) { :root { --hero-narrow-width: 696px; --hero-narrow-height: 295px; } }
+@media (min-width: 992px) { :root { --hero-narrow-width: 936px; --hero-narrow-height: 398px; } }
+@media (min-width: 1200px) { :root { --hero-narrow-width: 1116px; --hero-narrow-height: 475px; } }
+
+/* Home and the Farmer lens pages: the home hero, with its copy and figures in the box. */
+section:has(> .container > .agrid-home-hero-stats) {
+  --home-hero-height: var(--hero-narrow-height) !important;
+  --home-hero-background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 80%)),
+    #222 url("/shared/assets/home-hero-photo.jpg") center / cover no-repeat !important;
+  --home-hero-artwork-display: none !important;
+  --home-hero-logo: none !important;
+  --home-hero-content-gap: 1rem !important;
+  --home-hero-top-padding: 16px !important;
+  --home-hero-bottom-padding: 16px !important;
+  --home-hero-copy-gap: 8px !important;
+  --home-hero-copy-color: #fff !important;
+  --home-hero-title-size: 1.25rem !important;
+  --home-hero-lead-size: 1rem !important;
+  --home-hero-panel-gap: 1rem !important;
+  --home-hero-panel-height: 0 !important;
+  --home-hero-panel-padding: 0 !important;
+  --home-hero-panel-background: transparent !important;
+  --home-hero-value-color: #fff !important;
+  --home-hero-label-color: #fff !important;
+  padding: 32px 32px 6px !important;
+}
+
+/* Insights and the AgriTech Observer page: the featured article. */
+section:has(> .container > .col-12 a[href*="/insights/"]) {
+  min-height: var(--hero-narrow-height) !important;
+  background: #222 !important;
+}
+
+:is(
+  section:has(> .container > .agrid-home-hero-stats),
+  section:has(> .container > .col-12 a[href*="/insights/"])
+) {
+  position: relative;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  width: min(100%, var(--hero-narrow-width)) !important;
+  margin-inline: auto !important;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+/* Home and Farmer lens have no breadcrumb above the hero, so the card keeps clear of the header and the next band. */
+section:has(> .container > .agrid-home-hero-stats) {
+  margin-block: 2rem !important;
+}
+
+/* The Farmer lens country page has a breadcrumb above, and its accordion follows the hero closely. */
+.farmer-lens-country section:has(> .container > .agrid-home-hero-stats) {
+  margin-block: 0 1.5rem !important;
+}
+
+section:has(> .container > .col-12 a[href*="/insights/"]) > :nth-child(2) {
+  background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 80%)) !important;
+}
+
+/* The box. */
+section:has(> .container > .agrid-home-hero-stats) > .container,
+section:has(> .container > .col-12 a[href*="/insights/"]) > .container > .col-12 {
+  flex: 0 0 auto;
+  max-width: none !important;
+  width: auto;
+  margin: 0 !important;
+  border-radius: 5px;
+  background: rgb(28 71 103 / 80%) !important;
+}
+
+section:has(> .container > .agrid-home-hero-stats) > .container {
+  justify-content: flex-start !important;
+  padding-inline: 16px !important;
+}
+
+section:has(> .container > .col-12 a[href*="/insights/"]) > .container {
+  flex: 1 1 auto;
+  justify-content: flex-end !important;
+  gap: 4px !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 32px 32px 6px !important;
+}
+
+section:has(> .container > .col-12 a[href*="/insights/"]) > .container > .col-12 {
+  gap: 8px !important;
+  padding: 16px !important;
+}
+
+/* Text inside the box. */
+section:has(> .container > .agrid-home-hero-stats) h1,
+section:has(> .container > .col-12 a[href*="/insights/"]) h2 {
+  font-size: 1.25rem !important;
+  line-height: 1.4 !important;
+}
+
+section:has(> .container > .agrid-home-hero-stats) :is(.lead, .farmer-lens-intro, .farmer-lens-link) {
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Body text is light, as in .hero-caption p. The Farmer lens report link keeps its semibold weight. */
+section:has(> .container > .agrid-home-hero-stats) :is(.lead, .farmer-lens-intro),
+section:has(> .container > .col-12 a[href*="/insights/"]) > .container > .col-12 > p:not(:first-child) {
+  font-weight: 300 !important;
+}
+
+section:has(> .container > .col-12 a[href*="/insights/"]) > .container > .col-12 > p:first-child,
+section:has(> .container > .agrid-home-hero-stats) .farmer-lens-eyebrow {
+  display: block;
+  margin: 0 !important;
+  color: #fff;
+  font-size: .75rem !important;
+  font-weight: 700 !important;
+  line-height: 1.36 !important;
+  text-transform: uppercase;
+}
+
+section:has(> .container > .agrid-home-hero-stats) .farmer-lens-link {
+  margin-top: 0;
+}
+
+/* The photo credit, below the box on the right. Albania has its own credit; Home and the Farmer lens landing show
+   the same photo, so they get the same credit. */
+section:has(> .container > .agrid-home-hero-stats) .farmer-lens-hero-credit {
+  display: block !important;
+}
+
+/* :is() cannot hold a pseudo-element, so the generated credit is listed on its own. */
+section:has(> .container > .agrid-home-hero-stats):not(:has(.farmer-lens-hero-credit))::after,
+:is(
+  section:has(> .container > .agrid-home-hero-stats) .farmer-lens-hero-credit,
+  section:has(> .container > .col-12 a[href*="/insights/"]) > .container > p:last-child
+) {
+  position: static !important;
+  align-self: flex-end;
+  margin: 0;
+  color: #fff;
+  font-size: .75rem;
+  line-height: 1.36;
+  text-shadow: none;
+}
+
+section:has(> .container > .agrid-home-hero-stats):not(:has(.farmer-lens-hero-credit))::after {
+  content: "©FAO/David Khelashvili";
+}
+
+/* AgriTech Observer articles: the article header becomes the card, its .container the box. The Observatory mosaic
+   is left out, as on the other narrow banners. */
+.observer-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  width: min(100%, var(--hero-narrow-width));
+  min-height: var(--hero-narrow-height);
+  margin: 0 auto;
+  padding: 32px 32px 6px;
+  border-radius: 5px;
+  background:
+    linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 80%)),
+    #222 var(--observer-hero-photo) center / cover no-repeat;
+}
+
+.observer-hero > .container {
+  max-width: none;
+  margin: 0;
+  padding: 16px;
+  border-radius: 5px;
+  background: rgb(28 71 103 / 80%);
+}
+
+.observer-hero-copy {
+  gap: 8px;
+  max-width: none;
+}
+
+.observer-hero-copy > p:first-child {
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.observer-hero h1 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.observer-hero-copy > p:last-child {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.observer-hero-mosaic {
+  display: none;
+}
+
+.observer-hero-credit {
+  position: static;
+  align-self: flex-end;
+  font-size: .75rem;
+  line-height: 1.36;
+  text-shadow: none;
+}
+
+/* Phones: as in .hero-banner, the card has no padding, so the box runs edge to edge; the credit keeps a small inset. */
+@media (max-width: 767.98px) {
+  section:has(> .container > .agrid-home-hero-stats) {
+    padding: 0 0 6px !important;
+  }
+
+  section:has(> .container > .col-12 a[href*="/insights/"]) > .container {
+    padding: 0 0 6px !important;
+  }
+
+  .observer-hero {
+    min-height: var(--hero-narrow-height);
+    padding: 0 0 6px;
+    background:
+      linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 80%)),
+      #222 var(--observer-hero-photo) center / cover no-repeat;
+  }
+
+  section:has(> .container > .agrid-home-hero-stats):not(:has(.farmer-lens-hero-credit))::after,
+  :is(
+    section:has(> .container > .agrid-home-hero-stats) .farmer-lens-hero-credit,
+    section:has(> .container > .col-12 a[href*="/insights/"]) > .container > p:last-child,
+    .observer-hero-credit
+  ) {
+    margin-right: 8px;
+  }
+}

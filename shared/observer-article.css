@@ -116,7 +116,7 @@
   font-size: .875rem;
 }
 
-.observer-copy :is(.observer-photo, .observer-case-group, .observer-chart-frame, .observer-inline-chart) {
+.observer-copy .observer-case-group {
   padding-block: var(--space-6);
 }
 

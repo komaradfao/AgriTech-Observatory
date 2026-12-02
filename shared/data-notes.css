@@ -1,0 +1,13 @@
+/* Data notes accordion, as in the FAO Design System Figma (Accordions): 54px headers
+   (16px above and below the title) and square corners. */
+#observatory-data-notes {
+  --bs-accordion-btn-padding-y: 1rem;
+  --bs-accordion-border-radius: 0;
+  --bs-accordion-inner-border-radius: 0;
+}
+
+/* The FAO Disclaimers link under the Registry map, sized like the Analytics map note. */
+.data-notes-map-link {
+  font-size: .8125rem;
+  line-height: 1.45;
+}

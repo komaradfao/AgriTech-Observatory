@@ -1,0 +1,37 @@
+/* Registry and initiative pages: the captured Analytics teaser's own two charts never show; registry-analytics.js
+   puts the Analytics page's Type and Entries by year charts in their place. */
+section:has(> .d-flex > a[href$="/analytics"]) .row.g-4:not(#registry-analytics) {
+  display: none;
+}
+
+/* The data notes sit on white after the grey Taxonomy band, so the bands alternate again from Analytics on:
+   Analytics is grey and "Let's build the Observatory together" after it is white. */
+div[style*="100vw"]:has(> .container > section > .d-flex > a[href$="/analytics"]) {
+  background: var(--line) !important;
+}
+
+body:has(section > .d-flex > a[href$="/analytics"]) div[style*="100vw"]:has([aria-label="Observatory actions"]) {
+  background: var(--surface) !important;
+}
+
+/* Initiative pages: the (i) after a section title follows the title's last word when the title wraps, instead of
+   sitting beside the whole title box. Sidebar titles are an h2 beside the (i) in a flex row; main-column titles hold
+   the (i) inside the h4, in an inline-flex span. Both flow as text here; the 8px space matches their gap-2. */
+.d-flex:has(> h2 + span > [aria-label^="More information"]) {
+  display: block !important;
+}
+
+.d-flex:has(> h2 + span > [aria-label^="More information"]) > h2 {
+  display: inline;
+}
+
+h4 > .d-inline-flex:has(> span > [aria-label^="More information"]) {
+  display: inline !important;
+}
+
+.d-flex:has(> h2 + span > [aria-label^="More information"]) > span,
+h4 > .d-inline-flex > span:has(> [aria-label^="More information"]) {
+  display: inline-flex;
+  margin-left: .5rem;
+  vertical-align: baseline;
+}
