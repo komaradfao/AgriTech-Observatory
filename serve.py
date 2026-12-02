@@ -55,6 +55,40 @@ def set_registry_search(data, query):
     return data.replace(search_prop + rb'\"\"', search_prop + encoded_term, 1)
 
 
+def render_file(relative, path, query="", url_prefix=""):
+    """Return a saved file with the preview's header, API and hero adjustments applied."""
+    data = (ROOT / relative).read_bytes()
+    if relative == API_BUNDLE:
+        # The review API does not grant CORS access to localhost.
+        data = data.replace(ORIGINAL_API, url_prefix.encode("ascii") or b"/")
+    if relative == LAYOUT_BUNDLE:
+        data = use_application_header(data)
+    if relative.endswith(".html") and REVIEW_PAGE.fullmatch(path):
+        data = replace_header(data, path.removesuffix(".html"), query)
+    hero = parse_qs(query).get("hero", [""])[0]
+    if relative == "en/index.html" and hero == "photo":
+        data = data.replace(
+            b"</head>", b'<link rel="stylesheet" href="/shared/home-hero-photo.css"></head>', 1
+        )
+    # Farmer lens country pages show the photo header; ?hero=title, ?hero=no-photo or ?hero=narrow swaps it.
+    if relative == "en/farmer-lens/albania.html" and hero in ("title", "no-photo", "narrow"):
+        data = data.replace(
+            b"/shared/farmer-lens-hero-photo.css",
+            b"/shared/hero-narrow.css" if hero == "narrow" else f"/shared/farmer-lens-hero-{hero}.css".encode(),
+            1,
+        )
+    # ?hero=narrow: the narrow Hero from the FAO Design System Figma (shared/hero-narrow.css).
+    elif relative in NARROW_HERO_PAGES and (
+        hero == "narrow" or (relative in NARROW_BY_DEFAULT and hero != "wide")
+    ):
+        data = data.replace(
+            b"</head>", b'<link rel="stylesheet" href="/shared/hero-narrow.css"></head>', 1
+        )
+    if relative == "en/registry.html":
+        data = set_registry_search(data, query)
+    return data
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -133,35 +167,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
                 is_public_file(Path(relative)) and file.resolve().is_relative_to(ROOT)
             )
         ):
-            data = file.read_bytes()
-            if relative == API_BUNDLE:
-                # The review API does not grant CORS access to localhost.
-                data = data.replace(ORIGINAL_API, self.url_prefix.encode("ascii") or b"/")
-            if relative == LAYOUT_BUNDLE:
-                data = use_application_header(data)
-            if file.suffix == ".html" and REVIEW_PAGE.fullmatch(path):
-                data = replace_header(data, path.removesuffix(".html"), url.query)
-            hero = parse_qs(url.query).get("hero", [""])[0]
-            if relative == "en/index.html" and hero == "photo":
-                data = data.replace(
-                    b"</head>", b'<link rel="stylesheet" href="/shared/home-hero-photo.css"></head>', 1
-                )
-            # Farmer lens country pages show the photo header; ?hero=title, ?hero=no-photo or ?hero=narrow swaps it.
-            if relative == "en/farmer-lens/albania.html" and hero in ("title", "no-photo", "narrow"):
-                data = data.replace(
-                    b"/shared/farmer-lens-hero-photo.css",
-                    b"/shared/hero-narrow.css" if hero == "narrow" else f"/shared/farmer-lens-hero-{hero}.css".encode(),
-                    1,
-                )
-            # ?hero=narrow: the narrow Hero from the FAO Design System Figma (shared/hero-narrow.css).
-            elif relative in NARROW_HERO_PAGES and (
-                hero == "narrow" or (relative in NARROW_BY_DEFAULT and hero != "wide")
-            ):
-                data = data.replace(
-                    b"</head>", b'<link rel="stylesheet" href="/shared/hero-narrow.css"></head>', 1
-                )
-            if relative == "en/registry.html":
-                data = set_registry_search(data, url.query)
+            data = render_file(relative, path, url.query, self.url_prefix)
             self.respond(200, mimetypes.guess_type(file)[0] or "application/octet-stream", data, relative)
             return
 
