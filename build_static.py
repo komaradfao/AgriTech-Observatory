@@ -39,7 +39,7 @@ SNAPSHOTS = {
 STATIC_SCRIPT = '<script src="/shared/static-site.js"></script>'
 # The prototype is shared by link only; ask search engines not to list or follow its pages.
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
-HERO_VALUES = ("photo", "title", "no-photo", "no-graphic", "narrow", "wide")
+HERO_VALUES = ("photo", "title", "no-photo", "no-graphic", "graphic", "narrow", "wide")
 STYLESHEET = re.compile(rb'<link rel="stylesheet" href="(/[^"]+)">')
 NEXT_ASSET = re.compile(r'/_next/static/[A-Za-z0-9_\-./\[\]%]+?\.(?:js|css|woff2?|png|svg|jpg|webp)')
 

@@ -70,8 +70,8 @@ def render_file(relative, path, query="", url_prefix=""):
         data = data.replace(
             b"</head>", b'<link rel="stylesheet" href="/shared/home-hero-photo.css"></head>', 1
         )
-    # ?hero=no-graphic: the default home hero without the Observatory logo artwork.
-    if relative == "en/index.html" and hero == "no-graphic":
+    # The home hero shows no Observatory logo artwork by default; ?hero=graphic brings the artwork back.
+    if relative == "en/index.html" and hero != "graphic":
         data = data.replace(
             b"</head>", b'<link rel="stylesheet" href="/home/home-hero-no-graphic.css"></head>', 1
         )

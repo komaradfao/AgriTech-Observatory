@@ -1,4 +1,4 @@
-/* ?hero=no-graphic: the default home hero without the Observatory logo artwork, as on phones and tablets. */
+/* The default home hero: no Observatory logo artwork, as on phones and tablets. ?hero=graphic leaves this file out. */
 section:has(> .container > .agrid-home-hero-stats) {
   --home-hero-logo: none;
 }
