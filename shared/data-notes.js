@@ -14,10 +14,10 @@
       || !!document.querySelector('main header nav[aria-label="Breadcrumb"] a[href$="/registry"]');
   }
 
-  // After the page's own content: after the Analytics charts, after the grey Taxonomy band where there is one,
-  // else at the end of the page.
+  // After the page's own content: after the grey Analytics charts band, after the grey Taxonomy band where there
+  // is one, else at the end of the page.
   function placement(main) {
-    const charts = main.querySelector("#analytics-charts");
+    const charts = main.querySelector(".analytics-charts-band, #analytics-charts");
     if (charts) return [charts.parentNode, charts.nextSibling];
     // Initiative pages put the band after <main>, so look through the whole page.
     const band = [...document.querySelectorAll('div[style*="100vw"]')].find((node) => node.querySelector('a[href$="/taxonomy"]'));

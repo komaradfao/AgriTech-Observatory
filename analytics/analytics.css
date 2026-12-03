@@ -2,6 +2,14 @@
   padding-bottom: 32px;
 }
 
+/* The charts sit in a full-width light grey band, like the grey sections on the home page. */
+.analytics-charts-band {
+  width: 100vw;
+  margin: 0 calc(50% - 50vw) 3rem;
+  padding-block: 3rem;
+  background: var(--line);
+}
+
 .analytics-filter-bar {
   position: sticky;
   top: var(--analytics-header-height, 0px);
