@@ -75,13 +75,17 @@ def render_file(relative, path, query="", url_prefix=""):
         data = data.replace(
             b"</head>", b'<link rel="stylesheet" href="/home/home-hero-no-graphic.css"></head>', 1
         )
-    # Farmer lens country pages show the photo header; ?hero=title, ?hero=no-photo or ?hero=narrow swaps it.
-    if relative == "en/farmer-lens/albania.html" and hero in ("title", "no-photo", "narrow"):
-        data = data.replace(
-            b"/shared/farmer-lens-hero-photo.css",
-            b"/shared/hero-narrow.css" if hero == "narrow" else f"/shared/farmer-lens-hero-{hero}.css".encode(),
-            1,
-        )
+    # Farmer lens country pages show the narrow hero by default; ?hero=photo (or ?hero=wide) shows the full-width
+    # photo header, and ?hero=title or ?hero=no-photo swaps it for those headers.
+    if relative == "en/farmer-lens/albania.html":
+        if hero not in ("photo", "wide"):
+            data = data.replace(
+                b"/shared/farmer-lens-hero-photo.css",
+                f"/shared/farmer-lens-hero-{hero}.css".encode()
+                if hero in ("title", "no-photo")
+                else b"/shared/hero-narrow.css",
+                1,
+            )
     # ?hero=narrow: the narrow Hero from the FAO Design System Figma (shared/hero-narrow.css).
     elif relative in NARROW_HERO_PAGES and (
         hero == "narrow" or (relative in NARROW_BY_DEFAULT and hero != "wide")
